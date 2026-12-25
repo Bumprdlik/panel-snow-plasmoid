@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Bumprdlik"
+            }
+        ],
+        "Category": "Environment and Weather",
+        "Description": "Snow, rain, hail, a thunderstorm or fog falling through the whole panel, by the weather if you like",
+        "Icon": "weather-snow",
+        "Id": "io.github.bumprdlik.panelsnow",
+        "License": "GPL-2.0+",
+        "Name": "Panel Snow",
+        "Version": "1.0",
+        "Website": "https://github.com/Bumprdlik/panel-snow-plasmoid"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
+}

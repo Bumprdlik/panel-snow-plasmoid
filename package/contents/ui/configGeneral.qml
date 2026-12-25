@@ -1,0 +1,112 @@
+import QtQuick
+import QtQuick.Controls as QtControls
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCM
+import org.kde.plasma.plasmoid
+
+KCM.SimpleKCM {
+    property alias cfg_snowing: snowing.checked
+    property int cfg_mode
+    property alias cfg_wind: wind.value
+    property alias cfg_lightning: lightning.checked
+    property alias cfg_amount: amount.value
+    property alias cfg_flakeSize: flakeSize.value
+    property alias cfg_speed: speed.value
+    property alias cfg_inFront: inFront.checked
+
+    WeatherStatus {
+        id: weatherStatus
+        icon: Plasmoid.configuration.weatherIcon
+        wind: Plasmoid.configuration.weatherWind
+    }
+
+    Kirigami.FormLayout {
+        QtControls.CheckBox {
+            id: snowing
+            text: i18nc("@option:check", "Let it fall")
+        }
+        QtControls.ComboBox {
+            id: mode
+            Kirigami.FormData.label: i18nc("@label:listbox", "What falls:")
+            textRole: "text"
+            model: [
+                { mode: 2, text: i18nc("@item:inlistbox", "By the weather") },
+                { mode: 0, text: i18nc("@item:inlistbox", "Snow") },
+                { mode: 1, text: i18nc("@item:inlistbox", "Rain") },
+                { mode: 3, text: i18nc("@item:inlistbox", "Hail") },
+                { mode: 4, text: i18nc("@item:inlistbox", "Thunderstorm") },
+                { mode: 5, text: i18nc("@item:inlistbox", "Fog") }
+            ]
+            currentIndex: model.findIndex(item => item.mode === cfg_mode)
+            onActivated: index => cfg_mode = model[index].mode
+        }
+        QtControls.Label {
+            visible: cfg_mode === 2
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 18
+            wrapMode: Text.WordWrap
+            font: Kirigami.Theme.smallFont
+            text: weatherStatus.text
+        }
+        RowLayout {
+            Kirigami.FormData.label: i18nc("@label:slider", "Amount:")
+            QtControls.Slider {
+                id: amount
+                from: 5
+                to: 100
+                stepSize: 5
+            }
+            QtControls.Label {
+                text: i18nc("@label percentage", "%1 %", amount.value)
+            }
+        }
+        RowLayout {
+            Kirigami.FormData.label: i18nc("@label:slider", "Size:")
+            QtControls.Slider {
+                id: flakeSize
+                from: 50
+                to: 200
+                stepSize: 10
+            }
+            QtControls.Label {
+                text: i18nc("@label percentage", "%1 %", flakeSize.value)
+            }
+        }
+        RowLayout {
+            Kirigami.FormData.label: i18nc("@label:slider", "Speed:")
+            QtControls.Slider {
+                id: speed
+                from: 25
+                to: 300
+                stepSize: 25
+            }
+            QtControls.Label {
+                text: i18nc("@label percentage", "%1 %", speed.value)
+            }
+        }
+        RowLayout {
+            Kirigami.FormData.label: i18nc("@label:slider", "Wind:")
+            visible: cfg_mode !== 2
+            QtControls.Slider {
+                id: wind
+                from: -60
+                to: 60
+                stepSize: 5
+            }
+            QtControls.Label {
+                text: wind.value === 0 ? i18nc("@label no wind", "calm")
+                    : wind.value < 0 ? i18nc("@label wind to the left", "← %1 km/h", -wind.value)
+                    : i18nc("@label wind to the right", "%1 km/h →", wind.value)
+            }
+        }
+        QtControls.CheckBox {
+            id: lightning
+            visible: cfg_mode === 2 || cfg_mode === 4
+            text: i18nc("@option:check", "Lightning flashes in a thunderstorm")
+        }
+        QtControls.CheckBox {
+            id: inFront
+            text: i18nc("@option:check", "In front of the icons")
+        }
+    }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="snowing" type="Bool"><default>true</default></entry>
+    <!-- 0 = snow, 1 = rain, 2 = by Plasma's weather widget, 3 = hail, 4 = thunderstorm, 5 = fog -->
+    <entry name="mode" type="Int"><default>0</default><min>0</min><max>5</max></entry>
+    <!-- Not settings: the last seen icon and wind of the weather widget, for the settings window. Empty = no widget. -->
+    <entry name="weatherIcon" type="String"><default></default></entry>
+    <entry name="weatherWind" type="Int"><default>0</default></entry>
+    <!-- km/h, negative = to the left; not used in the weather mode -->
+    <entry name="wind" type="Int"><default>0</default><min>-60</min><max>60</max></entry>
+    <entry name="lightning" type="Bool"><default>true</default></entry>
+    <entry name="amount" type="Int"><default>40</default><min>5</min><max>100</max></entry>
+    <entry name="flakeSize" type="Int"><default>100</default><min>50</min><max>200</max></entry>
+    <entry name="speed" type="Int"><default>100</default><min>25</min><max>300</max></entry>
+    <entry name="inFront" type="Bool"><default>false</default></entry>
+  </group>
+</kcfg>
