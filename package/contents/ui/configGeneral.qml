@@ -14,6 +14,7 @@ KCM.SimpleKCM {
     property alias cfg_flakeSize: flakeSize.value
     property alias cfg_speed: speed.value
     property alias cfg_inFront: inFront.checked
+    property alias cfg_hideIcon: hideIcon.checked
 
     WeatherStatus {
         id: weatherStatus
@@ -107,6 +108,17 @@ KCM.SimpleKCM {
         QtControls.CheckBox {
             id: inFront
             text: i18nc("@option:check", "In front of the icons")
+        }
+        QtControls.CheckBox {
+            id: hideIcon
+            text: i18nc("@option:check", "Hide the icon of this widget")
+        }
+        QtControls.Label {
+            visible: hideIcon.checked
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 18
+            wrapMode: Text.WordWrap
+            font: Kirigami.Theme.smallFont
+            text: i18nc("@info", "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there.")
         }
     }
 }

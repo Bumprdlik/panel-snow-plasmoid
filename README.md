@@ -32,6 +32,8 @@ Click the widget's icon to turn it on or off. In its settings you can choose:
 - wind, when you do not follow the weather
 - lightning flashes on or off
 - behind the icons or in front of them
+- hide the widget's own icon, so that it takes no room in the panel; it shows up again
+  in the panel's edit mode
 
 The animation runs at about 30 frames per second and stops while a fullscreen window
 covers the panel.
@@ -60,6 +62,11 @@ Until then Plasma keeps running the old version.
   its parent items, so a future Plasma version may break it.
 - The wind is read from inside the Weather Report widget. If that ever stops working,
   everything falls straight down and the rest still works.
+
+## Changes
+
+- **1.1**: the widget's icon can be hidden
+- **1.0**: first release
 
 ## Changing the shaders
 

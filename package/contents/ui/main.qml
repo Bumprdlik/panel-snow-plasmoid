@@ -61,6 +61,9 @@ PlasmoidItem {
     }
     preferredRepresentation: compactRepresentation
 
+    // A hidden widget takes no room in the panel but keeps running; Plasma shows it in the edit mode
+    Plasmoid.status: inPanel && Plasmoid.configuration.hideIcon ? PlasmaCore.Types.HiddenStatus : PlasmaCore.Types.ActiveStatus
+
     compactRepresentation: MouseArea {
         Layout.minimumWidth: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? Kirigami.Units.iconSizes.small : 0
         Layout.minimumHeight: Plasmoid.formFactor === PlasmaCore.Types.Vertical ? Kirigami.Units.iconSizes.small : 0
