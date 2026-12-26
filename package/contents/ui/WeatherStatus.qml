@@ -44,7 +44,7 @@ QtObject {
 
     readonly property string text: {
         if (!found) {
-            return i18nc("@info", "No Weather Report widget found in this panel or its system tray, so nothing falls.");
+            return i18nc("@info", "No Weather Report widget found in this panel or its system tray, so nothing falls. Add it there and set its location, or choose an effect yourself.");
         }
         if (!hasData) {
             return i18nc("@info", "The Weather Report widget has no data, so nothing falls. Check its location.");

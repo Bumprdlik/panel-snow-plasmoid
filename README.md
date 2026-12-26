@@ -1,4 +1,4 @@
-# Panel Snow
+# Panel Weather Effects
 
 A KDE Plasma 6 widget that lets snow, rain, hail, a thunderstorm or fog fall through
 your whole panel, or clouds drift across it. It can follow the actual weather.
@@ -20,7 +20,7 @@ Showers are lighter, and the wind blows everything to the side.
 ![Settings with the current weather](images/settings.png)
 
 The Weather Report widget has to be in the same panel or in its system tray, with a
-location set. Panel Snow only reads what that widget already knows and does not connect
+location set. Panel Weather Effects only reads what that widget already knows and does not connect
 to the internet itself.
 
 ## Settings
@@ -44,13 +44,13 @@ covers the panel.
 From this repository:
 
 ```
-git clone https://github.com/Bumprdlik/panel-snow-plasmoid
-cd panel-snow-plasmoid
+git clone https://github.com/Bumprdlik/panel-weather-effects-plasmoid
+cd panel-weather-effects-plasmoid
 ./install.sh
 ```
 
 The script links the widget into `~/.local/share/plasma/plasmoids`, so keep the cloned
-folder. Then right-click a panel → Add or Manage Widgets…, and drag "Panel Snow" into
+folder. Then right-click a panel → Add or Manage Widgets…, and drag "Panel Weather Effects" into
 the panel. Each panel needs its own.
 
 After an update, log out and back in, or run `systemctl --user restart plasma-plasmashell`.
@@ -66,7 +66,7 @@ Until then Plasma keeps running the old version.
 
 ## Changes
 
-- **1.2**: clouds
+- **1.2**: clouds, shaders in a format for older Qt versions too, new name (it was called Panel Snow)
 - **1.1**: the widget's icon can be hidden
 - **1.0**: first release
 
