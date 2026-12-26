@@ -10,6 +10,8 @@ QtObject {
     property string icon
     // km/h, negative = to the left
     property int wind: 0
+    // Whether clouds are drawn at all
+    property bool showClouds: true
     readonly property bool found: icon !== ""
     readonly property bool hasData: found && !icon.includes("none-available")
 
@@ -30,7 +32,14 @@ QtObject {
         if (now.rain > 0) {
             return now.rain < 1 ? i18nc("@info weather", "light rain") : i18nc("@info weather", "rain");
         }
-        return now.fog > 0 ? i18nc("@info weather", "fog") : "";
+        if (now.fog > 0) {
+            return i18nc("@info weather", "fog");
+        }
+        if (now.clouds > 0) {
+            return now.clouds < 0.3 ? i18nc("@info weather", "a few clouds")
+                : now.clouds < 0.5 ? i18nc("@info weather", "clouds") : i18nc("@info weather", "overcast");
+        }
+        return "";
     }
 
     readonly property string text: {
@@ -41,7 +50,10 @@ QtObject {
             return i18nc("@info", "The Weather Report widget has no data, so nothing falls. Check its location.");
         }
         if (conditions === "") {
-            return i18nc("@info", "Weather now: no snow, rain, hail or fog, so there is nothing to show");
+            return i18nc("@info", "Weather now: no snow, rain, hail, fog or clouds, so there is nothing to show");
+        }
+        if (!showClouds && Weather.fromIcon(icon).clouds > 0) {
+            return i18nc("@info", "Weather now: %1, but clouds are turned off", conditions);
         }
         return wind === 0 ? i18nc("@info", "Weather now: %1", conditions)
             : i18nc("@info", "Weather now: %1, wind %2 km/h", conditions, Math.abs(wind));

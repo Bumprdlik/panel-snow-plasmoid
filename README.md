@@ -1,7 +1,7 @@
 # Panel Snow
 
 A KDE Plasma 6 widget that lets snow, rain, hail, a thunderstorm or fog fall through
-your whole panel. It can follow the actual weather.
+your whole panel, or clouds drift across it. It can follow the actual weather.
 
 ![Snow, rain, hail, a thunderstorm and fog, each in its own panel](images/effects.gif)
 
@@ -14,7 +14,7 @@ dark panels**; on light ones they are hardly visible.
 ## By the weather
 
 Set "What falls" to "By the weather" and the panel shows what Plasma's own Weather
-Report widget says: rain when it rains, snow when it snows, nothing when it is clear.
+Report widget says: rain when it rains, snow when it snows, more or fewer clouds when it is cloudy, nothing when it is clear.
 Showers are lighter, and the wind blows everything to the side.
 
 ![Settings with the current weather](images/settings.png)
@@ -27,15 +27,16 @@ to the internet itself.
 
 Click the widget's icon to turn it on or off. In its settings you can choose:
 
-- what falls: snow (default), rain, hail, thunderstorm, fog, or by the weather
+- what falls: snow (default), rain, hail, thunderstorm, fog, clouds, or by the weather
 - amount, size and speed
 - wind, when you do not follow the weather
 - lightning flashes on or off
-- behind the icons or in front of them
+- clouds on or off, when you follow the weather
+- behind the icons or in front of them (clouds are always behind)
 - hide the widget's own icon, so that it takes no room in the panel; it shows up again
   in the panel's edit mode
 
-The animation runs at about 30 frames per second and stops while a fullscreen window
+The animation runs at about 30 frames per second (clouds 10) and stops while a fullscreen window
 covers the panel.
 
 ## Install
@@ -65,6 +66,7 @@ Until then Plasma keeps running the old version.
 
 ## Changes
 
+- **1.2**: clouds
 - **1.1**: the widget's icon can be hidden
 - **1.0**: first release
 

@@ -7,7 +7,7 @@ import QtQuick
 ShaderEffect {
     id: falling
 
-    // "snow", "rain", "hail" or "fog"
+    // "snow", "rain", "hail", "fog" or "clouds"
     property string kind: "snow"
     property bool paused: false
 
@@ -27,18 +27,20 @@ ShaderEffect {
 
     // The shader counts in grid cells, which grow with the flakes, so the time is divided by their
     // scale to keep the speed in pixels.
-    // About 30 frames per second are enough. The shader repeats after 2048 seconds.
-    readonly property real pace: speed / flakeScale * (kind === "fog" ? 1 + Math.min(4, Math.abs(wind) / 15) : 1)
+    // About 30 frames per second are enough, and a third of that for the slow clouds.
+    // The shader repeats after 2048 seconds.
+    readonly property real pace: speed / flakeScale * (kind === "fog" ? 1 + Math.min(4, Math.abs(wind) / 15)
+        : kind === "clouds" ? 1 + Math.min(2, Math.abs(wind) / 30) : 1)
     Timer {
         property double last: 0
-        interval: 33
+        interval: falling.kind === "clouds" ? 100 : 33
         repeat: true
         running: falling.visible && !falling.paused
         onRunningChanged: last = 0
         onTriggered: {
             const now = Date.now();
             if (last > 0) {
-                falling.time = (falling.time + Math.min(100, now - last) / 1000 * falling.pace) % 2048;
+                falling.time = (falling.time + Math.min(200, now - last) / 1000 * falling.pace) % 2048;
             }
             last = now;
         }

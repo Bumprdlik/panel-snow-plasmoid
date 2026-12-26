@@ -10,6 +10,7 @@ KCM.SimpleKCM {
     property int cfg_mode
     property alias cfg_wind: wind.value
     property alias cfg_lightning: lightning.checked
+    property alias cfg_clouds: clouds.checked
     property alias cfg_amount: amount.value
     property alias cfg_flakeSize: flakeSize.value
     property alias cfg_speed: speed.value
@@ -20,6 +21,7 @@ KCM.SimpleKCM {
         id: weatherStatus
         icon: Plasmoid.configuration.weatherIcon
         wind: Plasmoid.configuration.weatherWind
+        showClouds: clouds.checked
     }
 
     Kirigami.FormLayout {
@@ -37,7 +39,8 @@ KCM.SimpleKCM {
                 { mode: 1, text: i18nc("@item:inlistbox", "Rain") },
                 { mode: 3, text: i18nc("@item:inlistbox", "Hail") },
                 { mode: 4, text: i18nc("@item:inlistbox", "Thunderstorm") },
-                { mode: 5, text: i18nc("@item:inlistbox", "Fog") }
+                { mode: 5, text: i18nc("@item:inlistbox", "Fog") },
+                { mode: 6, text: i18nc("@item:inlistbox", "Clouds") }
             ]
             currentIndex: model.findIndex(item => item.mode === cfg_mode)
             onActivated: index => cfg_mode = model[index].mode
@@ -106,7 +109,14 @@ KCM.SimpleKCM {
             text: i18nc("@option:check", "Lightning flashes in a thunderstorm")
         }
         QtControls.CheckBox {
+            id: clouds
+            visible: cfg_mode === 2
+            text: i18nc("@option:check", "Show clouds too")
+        }
+        QtControls.CheckBox {
             id: inFront
+            // Clouds are always behind
+            enabled: cfg_mode !== 6
             text: i18nc("@option:check", "In front of the icons")
         }
         QtControls.CheckBox {

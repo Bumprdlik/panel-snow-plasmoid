@@ -29,7 +29,7 @@ PlasmoidItem {
         || (weatherControl !== null && weatherControl.status >= 2 && !weatherControl.forecast)
 
     readonly property bool byWeather: Plasmoid.configuration.mode === 2
-    readonly property var strength: byWeather ? Weather.fromIcon(weatherIcon) : Weather.fromMode(Plasmoid.configuration.mode)
+    readonly property var strength: byWeather ? Weather.fromIcon(weatherMissing ? "" : weatherIcon) : Weather.fromMode(Plasmoid.configuration.mode)
     readonly property int weatherWind: observation
         ? Weather.wind(observation.windSpeed, weatherControl.forecast.metaData?.windSpeedUnit, observation.windDirection) : 0
     readonly property int wind: byWeather ? weatherWind : Plasmoid.configuration.wind
@@ -47,6 +47,7 @@ PlasmoidItem {
         id: weatherStatus
         icon: Plasmoid.configuration.weatherIcon
         wind: Plasmoid.configuration.weatherWind
+        showClouds: Plasmoid.configuration.clouds
     }
 
     toolTipMainText: Plasmoid.title
@@ -180,6 +181,15 @@ PlasmoidItem {
         wind: root.wind
     }
 
+    PanelFalling {
+        kind: "clouds"
+        strength: root.byWeather && !Plasmoid.configuration.clouds ? 0 : root.strength.clouds
+        amount: strength * (0.75 + 0.25 * Plasmoid.configuration.amount / 100)
+        // An overcast sky is grey
+        flakeColor: strength < 0.5 ? "white" : "#c4c9d4"
+        // Always behind the icons, they would cover too much
+        z: -1
+    }
     PanelFalling {
         strength: root.strength.snow
     }

@@ -3,11 +3,12 @@
 
 // QML's JavaScript has no object spread
 function only(parts) {
-    return Object.assign({ snow: 0, rain: 0, hail: 0, fog: 0, lightning: false }, parts);
+    return Object.assign({ snow: 0, rain: 0, hail: 0, fog: 0, clouds: 0, lightning: false }, parts);
 }
 
 // Plasma's weather widget shows the current conditions as a themed icon, for example
-// "weather-snow-scattered-night". Returns how much of everything that means (0 = none, 1 = normal).
+// "weather-snow-scattered-night". Returns how much of everything that means (0 = none, 1 = normal);
+// for clouds it is the part of the sky they take.
 function fromIcon(icon) {
     const has = word => icon.includes(word);
     const strength = has("scattered") ? 0.5 : 1;
@@ -30,6 +31,12 @@ function fromIcon(icon) {
     if (has("fog") || has("mist")) {
         return only({ fog: has("mist") ? 0.6 : 1 });
     }
+    if (has("overcast") || has("many-clouds")) {
+        return only({ clouds: 0.6 });
+    }
+    if (has("clouds")) {
+        return only({ clouds: has("few-clouds") ? 0.15 : 0.32 });
+    }
     return only({});
 }
 
@@ -44,6 +51,8 @@ function fromMode(mode) {
         return only({ rain: 1.6, lightning: true });
     case 5:
         return only({ fog: 1 });
+    case 6:
+        return only({ clouds: 0.32 });
     default:
         return only({ snow: 1 });
     }
