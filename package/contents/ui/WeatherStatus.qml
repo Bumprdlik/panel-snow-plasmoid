@@ -6,8 +6,10 @@ import "weather.js" as Weather
 
 // Says in words what the weather widget's icon means here
 QtObject {
-    // Empty when there is no weather widget
+    // The conditions as weather.js takes them; empty when there is no weather widget
     property string icon
+    // The name of the weather widget
+    property string from
     // km/h, negative = to the left
     property int wind: 0
     // Whether clouds are drawn at all
@@ -24,13 +26,15 @@ QtObject {
             return i18nc("@info weather", "snow and rain");
         }
         if (now.snow > 0) {
-            return now.snow < 1 ? i18nc("@info weather", "light snow") : i18nc("@info weather", "snow");
+            return now.snow < 1 ? i18nc("@info weather", "light snow")
+                : now.snow > 1 ? i18nc("@info weather", "heavy snow") : i18nc("@info weather", "snow");
         }
         if (now.lightning) {
             return i18nc("@info weather", "thunderstorm");
         }
         if (now.rain > 0) {
-            return now.rain < 1 ? i18nc("@info weather", "light rain") : i18nc("@info weather", "rain");
+            return now.rain < 1 ? i18nc("@info weather", "light rain")
+                : now.rain > 1 ? i18nc("@info weather", "heavy rain") : i18nc("@info weather", "rain");
         }
         if (now.fog > 0) {
             return i18nc("@info weather", "fog");
@@ -44,18 +48,18 @@ QtObject {
 
     readonly property string text: {
         if (!found) {
-            return i18nc("@info", "No Weather Report widget found in this panel or its system tray, so nothing falls. Add it there and set its location, or choose an effect yourself.");
+            return i18nc("@info", "No weather widget found in this panel or its system tray, so nothing falls. Add Weather Report or Advanced Weather Widget there and set its location, or choose an effect yourself.");
         }
         if (!hasData) {
-            return i18nc("@info", "The Weather Report widget has no data, so nothing falls. Check its location.");
+            return i18nc("@info", "%1 has no data, so nothing falls. Check its location.", from);
         }
         if (conditions === "") {
-            return i18nc("@info", "Weather now: no snow, rain, hail, fog or clouds, so there is nothing to show");
+            return i18nc("@info", "%1 now: no snow, rain, hail, fog or clouds, so there is nothing to show", from);
         }
         if (!showClouds && Weather.fromIcon(icon).clouds > 0) {
-            return i18nc("@info", "Weather now: %1, but clouds are turned off", conditions);
+            return i18nc("@info", "%1 now: %2, but clouds are turned off", from, conditions);
         }
-        return wind === 0 ? i18nc("@info", "Weather now: %1", conditions)
-            : i18nc("@info", "Weather now: %1, wind %2 km/h", conditions, Math.abs(wind));
+        return wind === 0 ? i18nc("@info", "%1 now: %2", from, conditions)
+            : i18nc("@info", "%1 now: %2, wind %3 km/h", from, conditions, Math.abs(wind));
     }
 }

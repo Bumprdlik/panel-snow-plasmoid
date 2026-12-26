@@ -17,35 +17,55 @@ PlasmoidItem {
     readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
         || Plasmoid.formFactor === PlasmaCore.Types.Horizontal
 
-    // Plasma's own weather widget, if there is one in this panel or in its system tray
-    property QtObject weatherApplet: null
-    readonly property string weatherIcon: weatherApplet?.icon ?? ""
-    // The object inside the weather widget that holds the data, for the wind. It is not a public
-    // interface, so everything else works without it.
-    property QtObject weatherControl: null
-    readonly property var observation: weatherControl?.forecast?.lastObservation
-    // Without a location the widget still shows an icon, of clouds
-    readonly property bool weatherMissing: weatherIcon === ""
-        || (weatherControl !== null && weatherControl.status >= 2 && !weatherControl.forecast)
+    // Plasma's own Weather Report, if there is one in this panel or in its system tray
+    property QtObject reportApplet: null
+    // The object inside it that holds the data, for the wind. It is not a public interface, so
+    // everything else works without it.
+    property QtObject reportControl: null
+    readonly property var observation: reportControl?.forecast?.lastObservation
+    readonly property string reportConditions: {
+        const icon = reportApplet?.icon ?? "";
+        // Without a location the widget still shows an icon, of clouds
+        const missing = icon === "" || (reportControl !== null && reportControl.status >= 2 && !reportControl.forecast);
+        return !reportApplet ? "" : missing ? "weather-none-available" : icon;
+    }
+
+    // The main item of Advanced Weather Widget, likewise. It has the weather in its properties.
+    property QtObject advancedItem: null
+    readonly property string advancedConditions: {
+        const code = advancedItem?.weatherCode ?? -1;
+        return !advancedItem ? "" : code < 0 || advancedItem.syncLost === true ? "weather-none-available" : "code-" + code;
+    }
+
+    // When both are there, the advanced one is taken: it knows the weather for an exact place
+    readonly property bool useAdvanced: Plasmoid.configuration.weatherSource === 2
+        || (Plasmoid.configuration.weatherSource === 0 && advancedItem !== null)
+    // What weather.js understands; empty without a widget
+    readonly property string conditions: useAdvanced ? advancedConditions : reportConditions
 
     readonly property bool byWeather: Plasmoid.configuration.mode === 2
-    readonly property var strength: byWeather ? Weather.fromIcon(weatherMissing ? "" : weatherIcon) : Weather.fromMode(Plasmoid.configuration.mode)
-    readonly property int weatherWind: observation
-        ? Weather.wind(observation.windSpeed, weatherControl.forecast.metaData?.windSpeedUnit, observation.windDirection) : 0
+    readonly property var strength: byWeather ? Weather.fromIcon(conditions) : Weather.fromMode(Plasmoid.configuration.mode)
+    readonly property int weatherWind: useAdvanced
+        // 9001 = km/h
+        ? Weather.wind(advancedItem?.windKmh, 9001, advancedItem?.windDirection)
+        : observation ? Weather.wind(observation.windSpeed, reportControl.forecast.metaData?.windSpeedUnit, observation.windDirection) : 0
     readonly property int wind: byWeather ? weatherWind : Plasmoid.configuration.wind
 
     // The settings window cannot see the weather widget, so leave it a note
-    readonly property string weatherNote: !weatherApplet ? "" : weatherMissing ? "weather-none-available" : weatherIcon
-    onWeatherNoteChanged: publishWeather()
-    onWeatherWindChanged: publishWeather()
+    // Later, because a change of the settings would overwrite what is written while they are being read
+    onConditionsChanged: Qt.callLater(publishWeather)
+    onUseAdvancedChanged: Qt.callLater(publishWeather)
+    onWeatherWindChanged: Qt.callLater(publishWeather)
     function publishWeather() {
-        Plasmoid.configuration.weatherIcon = weatherNote;
+        Plasmoid.configuration.weatherIcon = conditions;
+        Plasmoid.configuration.weatherFrom = useAdvanced ? "Advanced Weather Widget" : "Weather Report";
         Plasmoid.configuration.weatherWind = weatherWind;
     }
 
     WeatherStatus {
         id: weatherStatus
         icon: Plasmoid.configuration.weatherIcon
+        from: Plasmoid.configuration.weatherFrom
         wind: Plasmoid.configuration.weatherWind
         showClouds: Plasmoid.configuration.clouds
     }
@@ -109,31 +129,34 @@ PlasmoidItem {
     }
 
     function findWeather() {
-        if (!panelItem) {
-            return;
-        }
+        let report = null, control = null, advanced = null;
         for (const containment of [panelItem, ...findTrays(panelItem, [])]) {
             for (const applet of containment.plasmoid.applets ?? []) {
-                if (applet?.pluginName === "org.kde.plasma.weather") {
-                    weatherApplet = applet;
+                if (applet?.pluginName === "org.kde.plasma.weather" && !report) {
+                    report = applet;
                     const item = containment.itemFor?.(applet);
-                    weatherControl = Array.from(item?.data ?? []).find(o => String(o).startsWith("ForecastControl")) ?? null;
-                    publishWeather();
-                    return;
+                    control = Array.from(item?.data ?? []).find(o => String(o).startsWith("ForecastControl")) ?? null;
+                } else if (applet?.pluginName === "org.kde.plasma.advanced-weather-widget" && !advanced) {
+                    const item = containment.itemFor?.(applet);
+                    advanced = item?.weatherCode !== undefined ? item : null;
                 }
             }
         }
+        reportApplet = report;
+        reportControl = control;
+        advancedItem = advanced;
         publishWeather();
     }
 
+    // Look often until the weather is there, then only now and then, in case a widget is added
     Timer {
+        interval: !root.byWeather ? 30000 : root.conditions === "" || tries < 6 ? 5000 : 60000
         property int tries: 0
-        interval: root.byWeather ? 5000 : 30000
         repeat: true
         triggeredOnStart: true
-        running: root.panelItem !== null && (root.weatherApplet === null || (root.weatherControl === null && tries < 10))
+        running: root.panelItem !== null
         onTriggered: {
-            tries = root.weatherApplet ? tries + 1 : 0;
+            ++tries;
             root.findWeather();
         }
     }

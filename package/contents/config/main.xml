@@ -5,7 +5,11 @@
     <entry name="snowing" type="Bool"><default>true</default></entry>
     <!-- 0 = snow, 1 = rain, 2 = by Plasma's weather widget, 3 = hail, 4 = thunderstorm, 5 = fog, 6 = clouds -->
     <entry name="mode" type="Int"><default>0</default><min>0</min><max>6</max></entry>
-    <!-- Not settings: the last seen icon and wind of the weather widget, for the settings window. Empty = no widget. -->
+    <!-- 0 = whichever is there, 1 = Weather Report, 2 = Advanced Weather Widget -->
+    <entry name="weatherSource" type="Int"><default>0</default><min>0</min><max>2</max></entry>
+    <!-- Not settings: the last seen conditions and wind of the weather widget and its name, for the
+         settings window. The conditions are an icon name or "code-" and a WMO code. Empty = no widget. -->
+    <entry name="weatherFrom" type="String"><default></default></entry>
     <entry name="weatherIcon" type="String"><default></default></entry>
     <entry name="weatherWind" type="Int"><default>0</default></entry>
     <!-- km/h, negative = to the left; not used in the weather mode -->

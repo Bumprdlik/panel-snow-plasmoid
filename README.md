@@ -13,14 +13,19 @@ dark panels**; on light ones they are hardly visible.
 
 ## By the weather
 
-Set "What falls" to "By the weather" and the panel shows what Plasma's own Weather
-Report widget says: rain when it rains, snow when it snows, more or fewer clouds when it is cloudy, nothing when it is clear.
+Set "What falls" to "By the weather" and the panel shows what your weather widget
+says: rain when it rains, snow when it snows, more or fewer clouds when it is cloudy, nothing when it is clear.
 Showers are lighter, and the wind blows everything to the side.
 
 ![Settings with the current weather](images/settings.png)
 
-The Weather Report widget has to be in the same panel or in its system tray, with a
-location set. Panel Weather Effects only reads what that widget already knows and does not connect
+It works with two weather widgets:
+
+- **Weather Report**, Plasma's own one
+- **[Advanced Weather Widget](https://store.kde.org/p/2349879)**, which knows the weather for an exact place
+
+One of them has to be in the same panel or in its system tray, with a location set. If
+both are there, the advanced one is used, unless you choose the other in "Weather from". Panel Weather Effects only reads what that widget already knows and does not connect
 to the internet itself.
 
 ## Settings
@@ -29,6 +34,7 @@ Click the widget's icon to turn it on or off. In its settings you can choose:
 
 - what falls: snow (default), rain, hail, thunderstorm, fog, clouds, or by the weather
 - amount, size and speed
+- which weather widget to follow
 - wind, when you do not follow the weather
 - lightning flashes on or off
 - clouds on or off, when you follow the weather
@@ -63,9 +69,12 @@ Until then Plasma keeps running the old version.
   its parent items, so a future Plasma version may break it.
 - The wind is read from inside the Weather Report widget. If that ever stops working,
   everything falls straight down and the rest still works.
+- Everything from Advanced Weather Widget is read from inside it, so an update of that
+  widget may break it. Tested with its version 1.9.3.
 
 ## Changes
 
+- **1.3**: works with Advanced Weather Widget too
 - **1.2**: clouds, shaders in a format for older Qt versions too, new name (it was called Panel Snow)
 - **1.1**: the widget's icon can be hidden
 - **1.0**: first release

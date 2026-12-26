@@ -8,6 +8,7 @@ import org.kde.plasma.plasmoid
 KCM.SimpleKCM {
     property alias cfg_snowing: snowing.checked
     property int cfg_mode
+    property int cfg_weatherSource
     property alias cfg_wind: wind.value
     property alias cfg_lightning: lightning.checked
     property alias cfg_clouds: clouds.checked
@@ -20,6 +21,7 @@ KCM.SimpleKCM {
     WeatherStatus {
         id: weatherStatus
         icon: Plasmoid.configuration.weatherIcon
+        from: Plasmoid.configuration.weatherFrom
         wind: Plasmoid.configuration.weatherWind
         showClouds: clouds.checked
     }
@@ -44,6 +46,14 @@ KCM.SimpleKCM {
             ]
             currentIndex: model.findIndex(item => item.mode === cfg_mode)
             onActivated: index => cfg_mode = model[index].mode
+        }
+        QtControls.ComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Weather from:")
+            visible: cfg_mode === 2
+            // The names of the widgets are not translated
+            model: [i18nc("@item:inlistbox", "Any weather widget"), "Weather Report", "Advanced Weather Widget"]
+            currentIndex: cfg_weatherSource
+            onActivated: index => cfg_weatherSource = index
         }
         QtControls.Label {
             visible: cfg_mode === 2
