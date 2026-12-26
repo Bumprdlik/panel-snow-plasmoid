@@ -12,6 +12,7 @@ KCM.SimpleKCM {
     property alias cfg_wind: wind.value
     property alias cfg_lightning: lightning.checked
     property alias cfg_clouds: clouds.checked
+    property alias cfg_people: people.checked
     property alias cfg_amount: amount.value
     property alias cfg_flakeSize: flakeSize.value
     property alias cfg_speed: speed.value
@@ -42,7 +43,8 @@ KCM.SimpleKCM {
                 { mode: 3, text: i18nc("@item:inlistbox", "Hail") },
                 { mode: 4, text: i18nc("@item:inlistbox", "Thunderstorm") },
                 { mode: 5, text: i18nc("@item:inlistbox", "Fog") },
-                { mode: 6, text: i18nc("@item:inlistbox", "Clouds") }
+                { mode: 6, text: i18nc("@item:inlistbox", "Clouds") },
+                { mode: 7, text: i18nc("@item:inlistbox", "Ice") }
             ]
             currentIndex: model.findIndex(item => item.mode === cfg_mode)
             onActivated: index => cfg_mode = model[index].mode
@@ -88,6 +90,7 @@ KCM.SimpleKCM {
         }
         RowLayout {
             Kirigami.FormData.label: i18nc("@label:slider", "Speed:")
+            visible: cfg_mode !== 7
             QtControls.Slider {
                 id: speed
                 from: 25
@@ -100,7 +103,7 @@ KCM.SimpleKCM {
         }
         RowLayout {
             Kirigami.FormData.label: i18nc("@label:slider", "Wind:")
-            visible: cfg_mode !== 2
+            visible: cfg_mode !== 2 && cfg_mode !== 7
             QtControls.Slider {
                 id: wind
                 from: -60
@@ -124,9 +127,14 @@ KCM.SimpleKCM {
             text: i18nc("@option:check", "Show clouds too")
         }
         QtControls.CheckBox {
+            id: people
+            visible: cfg_mode === 2 || cfg_mode === 7
+            text: i18nc("@option:check", "People slip on the ice")
+        }
+        QtControls.CheckBox {
             id: inFront
-            // Clouds are always behind
-            enabled: cfg_mode !== 6
+            // Clouds are always behind, ice always in front
+            enabled: cfg_mode < 6
             text: i18nc("@option:check", "In front of the icons")
         }
         QtControls.CheckBox {

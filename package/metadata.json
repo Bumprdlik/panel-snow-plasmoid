@@ -6,12 +6,12 @@
             }
         ],
         "Category": "Environment and Weather",
-        "Description": "Snow, rain, hail, a thunderstorm, fog or clouds in the whole panel, by a weather widget if you like",
+        "Description": "Snow, rain, hail, a thunderstorm, fog, clouds or ice in the whole panel, by a weather widget if you like",
         "Icon": "weather-snow",
         "Id": "io.github.bumprdlik.panelsnow",
         "License": "GPL-2.0+",
         "Name": "Panel Weather Effects",
-        "Version": "1.3",
+        "Version": "1.4",
         "Website": "https://github.com/Bumprdlik/panel-weather-effects-plasmoid"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

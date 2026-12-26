@@ -1,11 +1,14 @@
 # Panel Weather Effects
 
 A KDE Plasma 6 widget that lets snow, rain, hail, a thunderstorm or fog fall through
-your whole panel, or clouds drift across it. It can follow the actual weather.
+your whole panel, or clouds drift across it. When it is icy, people slip on the ice at the
+bottom of the panel. It can follow the actual weather.
 
 ![Snow, rain, hail, a thunderstorm, fog and clouds, each in its own panel](images/effects.gif)
 
 ![Snow in a vertical and a horizontal panel](images/screenshot.png)
+
+![People slip on the ice, and one of them knocks down another like a bowling pin](images/ice.gif)
 
 It works in vertical, horizontal and floating panels, behind the icons or in front of
 them, and the panel stays clickable. The flakes and fog are white, so **it looks best on
@@ -15,6 +18,7 @@ dark panels**; on light ones they are hardly visible.
 
 Set "What falls" to "By the weather" and the panel shows what your weather widget
 says: rain when it rains, snow when it snows, more or fewer clouds when it is cloudy, nothing when it is clear.
+Freezing rain or drizzle covers the ground with ice.
 Showers are lighter, and the wind blows everything to the side.
 
 ![Settings with the current weather](images/settings.png)
@@ -35,17 +39,18 @@ to the internet itself.
 
 Click the widget's icon to turn it on or off. In its settings you can choose:
 
-- what falls: snow (default), rain, hail, thunderstorm, fog, clouds, or by the weather
+- what falls: snow (default), rain, hail, thunderstorm, fog, clouds, ice, or by the weather
 - amount, size and speed
 - which weather widget to follow
 - wind, when you do not follow the weather
 - lightning flashes on or off
+- people on the ice on or off; the amount says how often they come
 - clouds on or off, when you follow the weather
-- behind the icons or in front of them (clouds are always behind)
+- behind the icons or in front of them (clouds are always behind, ice always in front)
 - hide the widget's own icon, so that it takes no room in the panel; it shows up again
   in the panel's edit mode
 
-The animation runs at about 30 frames per second (clouds 10) and stops while a fullscreen window
+The animation runs at about 30 frames per second (clouds 10, people 25) and stops while a fullscreen window
 covers the panel.
 
 ## Install
@@ -77,6 +82,7 @@ Until then Plasma keeps running the old version.
 
 ## Changes
 
+- **1.4**: ice, with people who slip on it
 - **1.3**: works with Advanced Weather Widget too
 - **1.2**: clouds, shaders in a format for older Qt versions too, new name (it was called Panel Snow)
 - **1.1**: the widget's icon can be hidden

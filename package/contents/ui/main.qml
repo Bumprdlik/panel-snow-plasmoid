@@ -238,4 +238,17 @@ PlasmoidItem {
             && root.strength.lightning
         paused: tasks.fullScreen
     }
+    Ice {
+        parent: root.panelItem ?? root
+        anchors.fill: parent
+        // Always in front, somebody behind the icons could not be seen
+        z: 1001
+        visible: root.panelItem !== null && Plasmoid.configuration.snowing && root.strength.ice > 0
+        paused: tasks.fullScreen
+        people: Plasmoid.configuration.people
+        // Who chooses ice by hand wants to see them
+        busy: !root.byWeather
+        amount: Plasmoid.configuration.amount / 100
+        scaling: Plasmoid.configuration.flakeSize / 100
+    }
 }

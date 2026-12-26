@@ -29,6 +29,9 @@ QtObject {
             return now.snow < 1 ? i18nc("@info weather", "light snow")
                 : now.snow > 1 ? i18nc("@info weather", "heavy snow") : i18nc("@info weather", "snow");
         }
+        if (now.ice > 0) {
+            return i18nc("@info weather", "freezing rain");
+        }
         if (now.lightning) {
             return i18nc("@info weather", "thunderstorm");
         }

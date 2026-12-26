@@ -3,7 +3,7 @@
 
 // QML's JavaScript has no object spread
 function only(parts) {
-    return Object.assign({ snow: 0, rain: 0, hail: 0, fog: 0, clouds: 0, lightning: false }, parts);
+    return Object.assign({ snow: 0, rain: 0, hail: 0, fog: 0, clouds: 0, ice: 0, lightning: false }, parts);
 }
 
 // Plasma's weather widget shows the current conditions as a themed icon, for example
@@ -27,6 +27,9 @@ function fromIcon(icon) {
     }
     if (lightning) {
         return only({ rain: 1.6, lightning });
+    }
+    if (has("freezing")) {
+        return only({ rain: 0.5, ice: 1 });
     }
     if (has("showers") || has("rain")) {
         return only({ rain: strength });
@@ -75,12 +78,16 @@ function fromCode(code) {
     if (code <= 49) {
         return only({ fog: code <= 41 ? 0.6 : 1 });
     }
+    // Rain or drizzle that freezes on the ground
+    if (code === 56 || code === 57 || code === 66 || code === 67) {
+        return only({ rain: code === 56 ? 0.3 : code === 67 ? 1 : 0.5, ice: 1 });
+    }
     // Drizzle
     if (code <= 59) {
-        return only({ rain: code <= 51 || code === 56 ? 0.3 : 0.5 });
+        return only({ rain: code <= 51 ? 0.3 : 0.5 });
     }
     if (code <= 67) {
-        return only({ rain: code === 66 ? 0.5 : code === 67 ? 1 : heaviness(60) });
+        return only({ rain: heaviness(60) });
     }
     if (code <= 69 || code === 83 || code === 84) {
         return only({ snow: 0.6, rain: 0.6 });
@@ -119,6 +126,8 @@ function fromMode(mode) {
         return only({ fog: 1 });
     case 6:
         return only({ clouds: 0.4 });
+    case 7:
+        return only({ ice: 1 });
     default:
         return only({ snow: 1 });
     }

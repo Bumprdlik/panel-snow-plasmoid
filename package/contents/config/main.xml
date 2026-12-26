@@ -3,8 +3,8 @@
   <kcfgfile name=""/>
   <group name="General">
     <entry name="snowing" type="Bool"><default>true</default></entry>
-    <!-- 0 = snow, 1 = rain, 2 = by Plasma's weather widget, 3 = hail, 4 = thunderstorm, 5 = fog, 6 = clouds -->
-    <entry name="mode" type="Int"><default>0</default><min>0</min><max>6</max></entry>
+    <!-- 0 = snow, 1 = rain, 2 = by Plasma's weather widget, 3 = hail, 4 = thunderstorm, 5 = fog, 6 = clouds, 7 = ice -->
+    <entry name="mode" type="Int"><default>0</default><min>0</min><max>7</max></entry>
     <!-- 0 = whichever is there, 1 = Weather Report, 2 = Advanced Weather Widget -->
     <entry name="weatherSource" type="Int"><default>0</default><min>0</min><max>2</max></entry>
     <!-- Not settings: the last seen conditions and wind of the weather widget and its name, for the
@@ -17,6 +17,8 @@
     <entry name="lightning" type="Bool"><default>true</default></entry>
     <!-- Only for the weather mode -->
     <entry name="clouds" type="Bool"><default>true</default></entry>
+    <!-- People who slip on the ice -->
+    <entry name="people" type="Bool"><default>true</default></entry>
     <entry name="amount" type="Int"><default>40</default><min>5</min><max>100</max></entry>
     <entry name="flakeSize" type="Int"><default>100</default><min>50</min><max>200</max></entry>
     <entry name="speed" type="Int"><default>100</default><min>25</min><max>300</max></entry>
