@@ -21,6 +21,10 @@ says: rain when it rains, snow when it snows, more or fewer clouds when it is cl
 Freezing rain or drizzle covers the ground with ice.
 Showers are lighter, and the wind blows everything to the side.
 
+Ice needs a weather source that reports freezing rain. Advanced Weather Widget does; in
+Weather Report it depends on the provider, and BBC Weather does not. You can always choose
+ice yourself.
+
 ![Settings with the current weather](images/settings.png)
 
 It works with two weather widgets:
