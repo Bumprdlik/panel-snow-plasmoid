@@ -24,7 +24,10 @@ It works with two weather widgets:
 - **Weather Report**, Plasma's own one
 - **[Advanced Weather Widget](https://store.kde.org/p/2349879)**, which knows the weather for an exact place
 
-One of them has to be in the same panel or in its system tray, with a location set. If
+**An icon in the system tray is enough**, the weather widget does not have to take any room
+in the panel: right-click the tray's arrow → Configure System Tray… → Entries and choose
+"Always shown" or "Always hidden", but not "Disabled". A normal widget in the panel works too.
+Either way it has to be in the same panel as Panel Weather Effects, with a location set. If
 both are there, the advanced one is used, unless you choose the other in "Weather from". Panel Weather Effects only reads what that widget already knows and does not connect
 to the internet itself.
 
