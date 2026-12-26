@@ -3,7 +3,7 @@
 A KDE Plasma 6 widget that lets snow, rain, hail, a thunderstorm or fog fall through
 your whole panel, or clouds drift across it. It can follow the actual weather.
 
-![Snow, rain, hail, a thunderstorm and fog, each in its own panel](images/effects.gif)
+![Snow, rain, hail, a thunderstorm, fog and clouds, each in its own panel](images/effects.gif)
 
 ![Snow in a vertical and a horizontal panel](images/screenshot.png)
 

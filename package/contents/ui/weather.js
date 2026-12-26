@@ -32,10 +32,10 @@ function fromIcon(icon) {
         return only({ fog: has("mist") ? 0.6 : 1 });
     }
     if (has("overcast") || has("many-clouds")) {
-        return only({ clouds: 0.6 });
+        return only({ clouds: 0.7 });
     }
     if (has("clouds")) {
-        return only({ clouds: has("few-clouds") ? 0.15 : 0.32 });
+        return only({ clouds: has("few-clouds") ? 0.2 : 0.4 });
     }
     return only({});
 }
@@ -52,7 +52,7 @@ function fromMode(mode) {
     case 5:
         return only({ fog: 1 });
     case 6:
-        return only({ clouds: 0.32 });
+        return only({ clouds: 0.4 });
     default:
         return only({ snow: 1 });
     }
