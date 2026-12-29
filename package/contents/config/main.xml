@@ -3,12 +3,13 @@
   <kcfgfile name=""/>
   <group name="General">
     <entry name="snowing" type="Bool"><default>true</default></entry>
-    <!-- 0 = snow, 1 = rain, 2 = by Plasma's weather widget, 3 = hail, 4 = thunderstorm, 5 = fog, 6 = clouds, 7 = ice -->
-    <entry name="mode" type="Int"><default>0</default><min>0</min><max>7</max></entry>
+    <!-- 0 = snow, 1 = rain, 2 = by Plasma's weather widget, 3 = hail, 4 = thunderstorm, 5 = fog, 6 = clouds, 7 = ice, 8 = clear night, 9 = sunshine -->
+    <entry name="mode" type="Int"><default>0</default><min>0</min><max>9</max></entry>
     <!-- 0 = whichever is there, 1 = Weather Report, 2 = Advanced Weather Widget -->
     <entry name="weatherSource" type="Int"><default>0</default><min>0</min><max>2</max></entry>
     <!-- Not settings: the last seen conditions and wind of the weather widget and its name, for the
-         settings window. The conditions are an icon name or "code-" and a WMO code. Empty = no widget. -->
+         settings window. The conditions are an icon name or "code-" and a WMO code,
+         with "-night" at night. Empty = no widget. -->
     <entry name="weatherFrom" type="String"><default></default></entry>
     <entry name="weatherIcon" type="String"><default></default></entry>
     <entry name="weatherWind" type="Int"><default>0</default></entry>
@@ -17,6 +18,8 @@
     <entry name="lightning" type="Bool"><default>true</default></entry>
     <!-- Only for the weather mode -->
     <entry name="clouds" type="Bool"><default>true</default></entry>
+    <!-- The sun, the moon and the stars, only for the weather mode -->
+    <entry name="sky" type="Bool"><default>true</default></entry>
     <!-- People who slip on the ice -->
     <entry name="people" type="Bool"><default>true</default></entry>
     <entry name="amount" type="Int"><default>40</default><min>5</min><max>100</max></entry>

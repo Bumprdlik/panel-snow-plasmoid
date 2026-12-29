@@ -34,7 +34,8 @@ PlasmoidItem {
     property QtObject advancedItem: null
     readonly property string advancedConditions: {
         const code = advancedItem?.weatherCode ?? -1;
-        return !advancedItem ? "" : code < 0 || advancedItem.syncLost === true ? "weather-none-available" : "code-" + code;
+        return !advancedItem ? "" : code < 0 || advancedItem.syncLost === true ? "weather-none-available"
+            : "code-" + code + (advancedItem.isNightTime?.() ? "-night" : "");
     }
 
     // When both are there, the advanced one is taken: it knows the weather for an exact place
@@ -49,6 +50,15 @@ PlasmoidItem {
         // 9001 = km/h
         ? Weather.wind(advancedItem?.windKmh, 9001, advancedItem?.windDirection)
         : observation ? Weather.wind(observation.windSpeed, reportControl.forecast.metaData?.windSpeedUnit, observation.windDirection) : 0
+    // Where the weather is, for the real places of the sun and the moon; null when it is not known
+    readonly property var place: {
+        const station = reportControl?.forecast?.station;
+        const settings = advancedItem?.plasmoid?.configuration;
+        const latitude = useAdvanced ? settings?.latitude || advancedItem?._activeLocLat : station?.latitude;
+        const longitude = useAdvanced ? settings?.longitude || advancedItem?._activeLocLon : station?.longitude;
+        return typeof latitude === "number" && typeof longitude === "number" && Math.abs(latitude) <= 90
+            && (latitude !== 0 || longitude !== 0) ? { latitude, longitude } : null;
+    }
     readonly property int wind: byWeather ? weatherWind : Plasmoid.configuration.wind
 
     // The settings window cannot see the weather widget, so leave it a note
@@ -68,6 +78,7 @@ PlasmoidItem {
         from: Plasmoid.configuration.weatherFrom
         wind: Plasmoid.configuration.weatherWind
         showClouds: Plasmoid.configuration.clouds
+        showSky: Plasmoid.configuration.sky
     }
 
     toolTipMainText: Plasmoid.title
@@ -148,6 +159,47 @@ PlasmoidItem {
         publishWeather();
     }
 
+    // The longest spacer in the panel, for the sun and the moon; the whole panel when there is none
+    // or it is too short
+    property Item spacer: null
+    property rect freeRoom: Qt.rect(0, 0, 0, 0)
+    function findSpacer() {
+        const vertical = Plasmoid.formFactor === PlasmaCore.Types.Vertical;
+        const length = item => vertical ? item.height : item.width;
+        let longest = null;
+        for (const applet of panelItem.plasmoid.applets ?? []) {
+            const item = applet?.pluginName === "org.kde.plasma.panelspacer" ? panelItem.itemFor?.(applet) : null;
+            if (item && (!longest || length(item) > length(longest))) {
+                longest = item;
+            }
+        }
+        spacer = longest;
+        const whole = Qt.rect(0, 0, panelItem.width, panelItem.height);
+        if (longest && length(longest) >= Math.max(120, length(panelItem) * 0.15)) {
+            const at = longest.mapToItem(panelItem, 0, 0);
+            freeRoom = vertical ? Qt.rect(0, at.y, panelItem.width, longest.height)
+                : Qt.rect(at.x, 0, longest.width, panelItem.height);
+        } else {
+            freeRoom = whole;
+        }
+    }
+    // After the panel has put everything in its place
+    Timer {
+        id: roomTimer
+        interval: 300
+        onTriggered: if (root.panelItem) root.findSpacer()
+    }
+    Connections {
+        target: root.spacer
+        function onWidthChanged() { roomTimer.restart(); }
+        function onHeightChanged() { roomTimer.restart(); }
+    }
+    Connections {
+        target: root.panelItem
+        function onWidthChanged() { roomTimer.restart(); }
+        function onHeightChanged() { roomTimer.restart(); }
+    }
+
     // Look often until the weather is there, then only now and then, in case a widget is added
     Timer {
         interval: !root.byWeather ? 30000 : root.conditions === "" || tries < 6 ? 5000 : 60000
@@ -158,6 +210,7 @@ PlasmoidItem {
         onTriggered: {
             ++tries;
             root.findWeather();
+            root.findSpacer();
         }
     }
 
@@ -204,6 +257,22 @@ PlasmoidItem {
         wind: root.wind
     }
 
+    // Before the clouds, so that they pass over the moon
+    Sky {
+        parent: root.panelItem ?? root
+        anchors.fill: parent
+        // Always behind the icons
+        z: -1
+        visible: root.panelItem !== null && Plasmoid.configuration.snowing && clear > 0
+        paused: tasks.fullScreen
+        room: root.freeRoom
+        clear: root.byWeather && !Plasmoid.configuration.sky ? 0 : root.strength.clear
+        night: root.byWeather ? Weather.isNight(root.conditions) : Plasmoid.configuration.mode === 8
+        place: root.byWeather ? root.place : null
+        amount: Plasmoid.configuration.amount / 100
+        scaling: Plasmoid.configuration.flakeSize / 100
+        speed: Plasmoid.configuration.speed / 100
+    }
     PanelFalling {
         kind: "clouds"
         strength: root.byWeather && !Plasmoid.configuration.clouds ? 0 : root.strength.clouds

@@ -3,12 +3,12 @@
 
 // QML's JavaScript has no object spread
 function only(parts) {
-    return Object.assign({ snow: 0, rain: 0, hail: 0, fog: 0, clouds: 0, ice: 0, lightning: false }, parts);
+    return Object.assign({ snow: 0, rain: 0, hail: 0, fog: 0, clouds: 0, ice: 0, clear: 0, lightning: false }, parts);
 }
 
 // Plasma's weather widget shows the current conditions as a themed icon, for example
 // "weather-snow-scattered-night". Returns how much of everything that means (0 = none, 1 = normal);
-// for clouds it is the part of the sky they take.
+// for clouds it is the part of the sky they take, clear is how well the sun or the stars can be seen.
 function fromIcon(icon) {
     if (icon.startsWith("code-")) {
         return fromCode(parseInt(icon.slice(5)));
@@ -41,20 +41,28 @@ function fromIcon(icon) {
         return only({ clouds: 0.7 });
     }
     if (has("clouds")) {
-        return only({ clouds: has("few-clouds") ? 0.2 : 0.4 });
+        return has("few-clouds") ? only({ clouds: 0.2, clear: 0.8 }) : only({ clouds: 0.4, clear: 0.5 });
+    }
+    if (has("clear")) {
+        return only({ clear: 1 });
     }
     return only({});
+}
+
+// Whether it says that it is night; main.qml adds that to a code too
+function isNight(conditions) {
+    return conditions.includes("night");
 }
 
 // The same for a WMO 4677 code (0 to 99), which other weather widgets use. It also says how heavy
 // the rain or snow is.
 function fromCode(code) {
     const heaviness = tens => [0.5, 0.5, 1, 1, 1.6, 1.6][code - tens];
-    if (!(code >= 1 && code <= 99)) {
+    if (!(code >= 0 && code <= 99)) {
         return only({});
     }
     if (code <= 3) {
-        return only({ clouds: [0.2, 0.4, 0.7][code - 1] });
+        return only({ clouds: [0, 0.2, 0.4, 0.7][code], clear: [1, 0.8, 0.5, 0][code] });
     }
     // Smoke, haze, dust and mist
     if (code <= 12) {
@@ -128,6 +136,9 @@ function fromMode(mode) {
         return only({ clouds: 0.4 });
     case 7:
         return only({ ice: 1 });
+    case 8:
+    case 9:
+        return only({ clear: 1 });
     default:
         return only({ snow: 1 });
     }

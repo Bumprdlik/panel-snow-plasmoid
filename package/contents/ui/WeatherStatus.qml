@@ -14,6 +14,8 @@ QtObject {
     property int wind: 0
     // Whether clouds are drawn at all
     property bool showClouds: true
+    // Whether the sun, the moon and the stars are drawn
+    property bool showSky: true
     readonly property bool found: icon !== ""
     readonly property bool hasData: found && !icon.includes("none-available")
 
@@ -46,6 +48,9 @@ QtObject {
             return now.clouds < 0.3 ? i18nc("@info weather", "a few clouds")
                 : now.clouds < 0.5 ? i18nc("@info weather", "clouds") : i18nc("@info weather", "overcast");
         }
+        if (now.clear > 0) {
+            return Weather.isNight(icon) ? i18nc("@info weather", "clear night") : i18nc("@info weather", "clear sky");
+        }
         return "";
     }
 
@@ -57,9 +62,13 @@ QtObject {
             return i18nc("@info", "%1 has no data, so nothing falls. Check its location.", from);
         }
         if (conditions === "") {
-            return i18nc("@info", "%1 now: no snow, rain, hail, fog or clouds, so there is nothing to show", from);
+            return i18nc("@info", "%1 now: nothing that can be shown here", from);
         }
-        if (!showClouds && Weather.fromIcon(icon).clouds > 0) {
+        const now = Weather.fromIcon(icon);
+        if (!showSky && now.clear === 1) {
+            return i18nc("@info", "%1 now: %2, but the sun and the stars are turned off", from, conditions);
+        }
+        if (!showClouds && now.clouds > 0) {
             return i18nc("@info", "%1 now: %2, but clouds are turned off", from, conditions);
         }
         return wind === 0 ? i18nc("@info", "%1 now: %2", from, conditions)

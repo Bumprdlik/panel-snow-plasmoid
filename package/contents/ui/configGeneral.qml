@@ -12,6 +12,7 @@ KCM.SimpleKCM {
     property alias cfg_wind: wind.value
     property alias cfg_lightning: lightning.checked
     property alias cfg_clouds: clouds.checked
+    property alias cfg_sky: sky.checked
     property alias cfg_people: people.checked
     property alias cfg_amount: amount.value
     property alias cfg_flakeSize: flakeSize.value
@@ -25,6 +26,7 @@ KCM.SimpleKCM {
         from: Plasmoid.configuration.weatherFrom
         wind: Plasmoid.configuration.weatherWind
         showClouds: clouds.checked
+        showSky: sky.checked
     }
 
     Kirigami.FormLayout {
@@ -44,7 +46,9 @@ KCM.SimpleKCM {
                 { mode: 4, text: i18nc("@item:inlistbox", "Thunderstorm") },
                 { mode: 5, text: i18nc("@item:inlistbox", "Fog") },
                 { mode: 6, text: i18nc("@item:inlistbox", "Clouds") },
-                { mode: 7, text: i18nc("@item:inlistbox", "Ice") }
+                { mode: 7, text: i18nc("@item:inlistbox", "Ice") },
+                { mode: 8, text: i18nc("@item:inlistbox", "Clear night") },
+                { mode: 9, text: i18nc("@item:inlistbox", "Sunshine") }
             ]
             currentIndex: model.findIndex(item => item.mode === cfg_mode)
             onActivated: index => cfg_mode = model[index].mode
@@ -103,7 +107,7 @@ KCM.SimpleKCM {
         }
         RowLayout {
             Kirigami.FormData.label: i18nc("@label:slider", "Wind:")
-            visible: cfg_mode !== 2 && cfg_mode !== 7
+            visible: cfg_mode !== 2 && cfg_mode < 7
             QtControls.Slider {
                 id: wind
                 from: -60
@@ -127,13 +131,18 @@ KCM.SimpleKCM {
             text: i18nc("@option:check", "Show clouds too")
         }
         QtControls.CheckBox {
+            id: sky
+            visible: cfg_mode === 2
+            text: i18nc("@option:check", "Show the sun, the moon and the stars when it is clear")
+        }
+        QtControls.CheckBox {
             id: people
             visible: cfg_mode === 2 || cfg_mode === 7
             text: i18nc("@option:check", "People slip on the ice")
         }
         QtControls.CheckBox {
             id: inFront
-            // Clouds are always behind, ice always in front
+            // Clouds and the sky are always behind, ice always in front
             enabled: cfg_mode < 6
             text: i18nc("@option:check", "In front of the icons")
         }
