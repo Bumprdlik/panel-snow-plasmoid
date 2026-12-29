@@ -97,6 +97,13 @@ Until then Plasma keeps running the old version.
 The effects are in `shaders/`. After editing them run `./build-shaders.sh`, which needs
 `qsb` from Qt Shader Tools (`qt6-shadertools` on Arch).
 
+## Translations
+
+English, Czech, Esperanto, French, German, Polish, Portuguese and Spanish. Except for English and Czech
+no native speaker has checked them yet, so corrections are welcome: edit the file of your language in
+`po/`, run `./build-translations.sh` (it needs gettext) and open a pull request. The script also says
+how to start a new language.
+
 ## Support
 
 If you like it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/bumprdlik). The widget stays free either way.

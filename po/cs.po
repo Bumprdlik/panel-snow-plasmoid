@@ -1,0 +1,314 @@
+# Czech translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.panelsnow\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-29 23:33+0100\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "General"
+msgstr "Obecné"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm with hail"
+msgstr "bouřka s kroupami"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "hail"
+msgstr "kroupy"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow and rain"
+msgstr "sníh s deštěm"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light snow"
+msgstr "slabé sněžení"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy snow"
+msgstr "silné sněžení"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow"
+msgstr "sněžení"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "freezing rain"
+msgstr "mrznoucí déšť"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm"
+msgstr "bouřka"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light rain"
+msgstr "slabý déšť"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy rain"
+msgstr "silný déšť"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "rain"
+msgstr "déšť"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "fog"
+msgstr "mlha"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "a few clouds"
+msgstr "skoro jasno"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clouds"
+msgstr "polojasno"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "overcast"
+msgstr "zataženo"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear night"
+msgstr "jasná noc"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear sky"
+msgstr "jasno"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "No weather widget found in this panel or its system tray, so nothing falls. Add Weather Report or Advanced Weather Widget there and set its location, or choose an effect yourself."
+msgstr "V tomto panelu ani v jeho systémové části není žádný widget počasí, takže nic nepadá. Přidejte tam Weather Report (Hlášení počasí) nebo Advanced Weather Widget a nastavte mu místo, nebo si vyberte efekt sami."
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 has no data, so nothing falls. Check its location."
+msgstr "%1 nemá data, takže nic nepadá. Zkontrolujte jeho místo."
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: nothing that can be shown here"
+msgstr "%1 teď: nic, co by se tu dalo ukázat"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but the sun and the stars are turned off"
+msgstr "%1 teď: %2, ale slunce a hvězdy jsou vypnuté"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but clouds are turned off"
+msgstr "%1 teď: %2, ale mraky jsou vypnuté"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2"
+msgstr "%1 teď: %2"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, wind %3 km/h"
+msgstr "%1 teď: %2, vítr %3 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Let it fall"
+msgstr "Ať to padá"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "What falls:"
+msgstr "Co padá:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "By the weather"
+msgstr "Podle počasí"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Snow"
+msgstr "Sníh"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Rain"
+msgstr "Déšť"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Hail"
+msgstr "Kroupy"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Thunderstorm"
+msgstr "Bouřka"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Fog"
+msgstr "Mlha"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clouds"
+msgstr "Mraky"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Ice"
+msgstr "Led"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clear night"
+msgstr "Jasná noc"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Sunshine"
+msgstr "Slunečno"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "Weather from:"
+msgstr "Počasí z:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Any weather widget"
+msgstr "Kteréhokoli widgetu počasí"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Amount:"
+msgstr "Množství:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label percentage"
+msgid "%1 %"
+msgstr "%1 %"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Size:"
+msgstr "Velikost:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Speed:"
+msgstr "Rychlost:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Wind:"
+msgstr "Vítr:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label no wind"
+msgid "calm"
+msgstr "bezvětří"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the left"
+msgid "← %1 km/h"
+msgstr "← %1 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the right"
+msgid "%1 km/h →"
+msgstr "%1 km/h →"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Lightning flashes in a thunderstorm"
+msgstr "Blesky při bouřce"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show clouds too"
+msgstr "Zobrazit i mraky"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Snow lies on the ground"
+msgstr "Sníh zůstává ležet na zemi"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show the sun, the moon and the stars when it is clear"
+msgstr "Za jasna zobrazit slunce, měsíc a hvězdy"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "People slip on the ice"
+msgstr "Lidé kloužou na ledu"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "In front of the icons"
+msgstr "Před ikonami"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "On battery:"
+msgstr "Na baterii:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Save power, less smooth"
+msgstr "Šetřit energii, méně plynulé"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Show only what does not move"
+msgstr "Zobrazit jen to, co se nehýbe"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "As usual"
+msgstr "Jako obvykle"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Hide the icon of this widget"
+msgstr "Skrýt ikonu tohoto widgetu"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@info"
+msgid "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there."
+msgstr "K tomuto nastavení se vrátíte tak, že na panel kliknete pravým tlačítkem a spustíte režim úprav; ikona se tam objeví."
+
+#: package/contents/ui/main.qml
+msgid "Off, click to turn on"
+msgstr "Vypnuto, kliknutím zapnete"
+
+#: package/contents/ui/main.qml
+msgid "Click to turn off"
+msgstr "Kliknutím vypnete"

@@ -1,0 +1,314 @@
+# German translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.panelsnow\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-29 23:33+0100\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "General"
+msgstr "Allgemein"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm with hail"
+msgstr "Gewitter mit Hagel"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "hail"
+msgstr "Hagel"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow and rain"
+msgstr "Schneeregen"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light snow"
+msgstr "leichter Schneefall"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy snow"
+msgstr "starker Schneefall"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow"
+msgstr "Schneefall"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "freezing rain"
+msgstr "gefrierender Regen"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm"
+msgstr "Gewitter"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light rain"
+msgstr "leichter Regen"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy rain"
+msgstr "starker Regen"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "rain"
+msgstr "Regen"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "fog"
+msgstr "Nebel"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "a few clouds"
+msgstr "leicht bewölkt"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clouds"
+msgstr "wolkig"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "overcast"
+msgstr "bedeckt"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear night"
+msgstr "klare Nacht"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear sky"
+msgstr "klarer Himmel"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "No weather widget found in this panel or its system tray, so nothing falls. Add Weather Report or Advanced Weather Widget there and set its location, or choose an effect yourself."
+msgstr "In dieser Kontrollleiste und ihrem Systemabschnitt wurde kein Wetter-Miniprogramm gefunden, deshalb fällt nichts. Fügen Sie dort Weather Report (Wetterbericht) oder Advanced Weather Widget hinzu und stellen Sie den Ort ein, oder wählen Sie selbst einen Effekt."
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 has no data, so nothing falls. Check its location."
+msgstr "%1 hat keine Daten, deshalb fällt nichts. Prüfen Sie den eingestellten Ort."
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: nothing that can be shown here"
+msgstr "%1 jetzt: nichts, was hier gezeigt werden kann"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but the sun and the stars are turned off"
+msgstr "%1 jetzt: %2, aber Sonne und Sterne sind ausgeschaltet"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but clouds are turned off"
+msgstr "%1 jetzt: %2, aber Wolken sind ausgeschaltet"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2"
+msgstr "%1 jetzt: %2"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, wind %3 km/h"
+msgstr "%1 jetzt: %2, Wind %3 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Let it fall"
+msgstr "Es fällt etwas"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "What falls:"
+msgstr "Was fällt:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "By the weather"
+msgstr "Je nach Wetter"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Snow"
+msgstr "Schnee"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Rain"
+msgstr "Regen"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Hail"
+msgstr "Hagel"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Thunderstorm"
+msgstr "Gewitter"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Fog"
+msgstr "Nebel"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clouds"
+msgstr "Wolken"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Ice"
+msgstr "Eis"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clear night"
+msgstr "Klare Nacht"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Sunshine"
+msgstr "Sonnenschein"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "Weather from:"
+msgstr "Wetter von:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Any weather widget"
+msgstr "Beliebiges Wetter-Miniprogramm"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Amount:"
+msgstr "Menge:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label percentage"
+msgid "%1 %"
+msgstr "%1 %"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Size:"
+msgstr "Größe:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Speed:"
+msgstr "Geschwindigkeit:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Wind:"
+msgstr "Wind:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label no wind"
+msgid "calm"
+msgstr "windstill"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the left"
+msgid "← %1 km/h"
+msgstr "← %1 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the right"
+msgid "%1 km/h →"
+msgstr "%1 km/h →"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Lightning flashes in a thunderstorm"
+msgstr "Blitze bei Gewitter"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show clouds too"
+msgstr "Auch Wolken anzeigen"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Snow lies on the ground"
+msgstr "Schnee bleibt liegen"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show the sun, the moon and the stars when it is clear"
+msgstr "Bei klarem Himmel Sonne, Mond und Sterne anzeigen"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "People slip on the ice"
+msgstr "Leute rutschen auf dem Eis aus"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "In front of the icons"
+msgstr "Vor den Symbolen"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "On battery:"
+msgstr "Im Akkubetrieb:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Save power, less smooth"
+msgstr "Energie sparen, weniger flüssig"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Show only what does not move"
+msgstr "Nur zeigen, was sich nicht bewegt"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "As usual"
+msgstr "Wie gewohnt"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Hide the icon of this widget"
+msgstr "Symbol dieses Miniprogramms ausblenden"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@info"
+msgid "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there."
+msgstr "Um zu diesen Einstellungen zurückzukehren, klicken Sie mit der rechten Maustaste auf die Kontrollleiste und starten Sie den Bearbeitungsmodus; dort erscheint das Symbol."
+
+#: package/contents/ui/main.qml
+msgid "Off, click to turn on"
+msgstr "Aus, zum Einschalten klicken"
+
+#: package/contents/ui/main.qml
+msgid "Click to turn off"
+msgstr "Zum Ausschalten klicken"
