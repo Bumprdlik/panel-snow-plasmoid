@@ -8,6 +8,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.taskmanager as TaskManager
 import "weather.js" as Weather
+import "snowpack.js" as Snowpack
 
 PlasmoidItem {
     id: root
@@ -60,6 +61,68 @@ PlasmoidItem {
             && (latitude !== 0 || longitude !== 0) ? { latitude, longitude } : null;
     }
     readonly property int wind: byWeather ? weatherWind : Plasmoid.configuration.wind
+
+    // °C, NaN when it is not known
+    readonly property real temperature: useAdvanced ? advancedItem?.temperatureC ?? NaN
+        : observation ? Weather.celsius(observation.temperature, reportControl.forecast.metaData?.temperatureUnit) : NaN
+    // How much snow lies outside in centimetres; some sources of Advanced Weather Widget know it
+    readonly property real measuredDepth: {
+        const depth = useAdvanced && hasWeather ? advancedItem?.snowDepthCm ?? NaN : NaN;
+        return depth >= 0 ? depth : NaN;
+    }
+    readonly property bool hasWeather: conditions !== "" && !conditions.includes("none-available")
+
+    // The snow on the ground now. By the weather it goes on where it was the last time, and what
+    // melted meanwhile is taken away. The snow chosen by hand starts from nothing.
+    property real depth: 0
+    property double depthTime: 0
+    readonly property bool piling: panelItem !== null && Plasmoid.configuration.snowing && Plasmoid.configuration.pile
+        && (Plasmoid.configuration.mode === 0 || (byWeather && hasWeather))
+    onPilingChanged: startPile()
+    onByWeatherChanged: startPile()
+    onMeasuredDepthChanged: growPile()
+    function startPile() {
+        depthTime = 0;
+        if (!piling) {
+            depth = 0;
+            return;
+        }
+        if (byWeather && isNaN(measuredDepth)) {
+            const hours = (Date.now() / 60000 - Plasmoid.configuration.snowTime) / 60;
+            // It is not known whether it was snowing
+            depth = Snowpack.after(Plasmoid.configuration.snowDepth, Math.max(0, Math.min(200, hours)), 0, 0, temperature);
+        } else {
+            depth = 0;
+        }
+        growPile();
+    }
+    function growPile() {
+        if (!piling) {
+            return;
+        }
+        const now = Date.now();
+        // Not more than a few minutes at once: the computer may have been asleep
+        const hours = depthTime > 0 ? Math.max(0, Math.min(5, (now - depthTime) / 60000)) / 60 : 0;
+        depthTime = now;
+        if (!byWeather) {
+            depth = Snowpack.byHand(depth, hours, Plasmoid.configuration.amount / 100);
+            return;
+        }
+        depth = isNaN(measuredDepth) ? Snowpack.after(depth, hours, strength.snow, strength.rain, temperature) : measuredDepth;
+        // Not every minute, each change is written to the disk
+        const minutes = Math.floor(now / 60000);
+        if (Math.abs(depth - Plasmoid.configuration.snowDepth) > 0.3 || (depth > 0 && minutes - Plasmoid.configuration.snowTime > 60)
+            || (depth === 0 && Plasmoid.configuration.snowDepth > 0)) {
+            Plasmoid.configuration.snowDepth = depth;
+            Plasmoid.configuration.snowTime = minutes;
+        }
+    }
+    Timer {
+        interval: root.byWeather ? 60000 : 15000
+        repeat: true
+        running: root.piling
+        onTriggered: root.growPile()
+    }
 
     // The settings window cannot see the weather widget, so leave it a note
     // Later, because a change of the settings would overwrite what is written while they are being read
@@ -288,6 +351,8 @@ PlasmoidItem {
     PanelFalling {
         kind: "rain"
         strength: root.strength.rain
+        // Nothing splashes in the snow
+        splash: ground.visible ? 0 : 1
     }
     PanelFalling {
         kind: "hail"
@@ -298,6 +363,17 @@ PlasmoidItem {
         strength: root.strength.fog
         // Thin fog could not be seen at all, so the setting only changes a part of it
         amount: strength * (0.4 + 0.6 * Plasmoid.configuration.amount / 100)
+    }
+    Ground {
+        id: ground
+        parent: root.panelItem ?? root
+        panel: root.panelItem
+        anchors { left: parent?.left; right: parent?.right; bottom: parent?.bottom }
+        z: Plasmoid.configuration.inFront ? 1000 : -1
+        visible: root.piling && level > 0.3
+        depth: root.depth
+        scaling: Plasmoid.configuration.flakeSize / 100
+        wind: root.wind
     }
     Lightning {
         parent: root.panelItem ?? root
@@ -310,6 +386,8 @@ PlasmoidItem {
     Ice {
         parent: root.panelItem ?? root
         anchors.fill: parent
+        // It freezes on top of the snow
+        anchors.bottomMargin: ground.visible ? Math.round(ground.target * 0.9) : 0
         // Always in front, somebody behind the icons could not be seen
         z: 1001
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && root.strength.ice > 0

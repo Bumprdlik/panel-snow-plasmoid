@@ -18,6 +18,11 @@
     <entry name="lightning" type="Bool"><default>true</default></entry>
     <!-- Only for the weather mode -->
     <entry name="clouds" type="Bool"><default>true</default></entry>
+    <!-- Snow lies at the bottom of the panel -->
+    <entry name="pile" type="Bool"><default>true</default></entry>
+    <!-- Not settings: how much snow lay there by the weather, in centimetres, and when, in minutes since 1970 -->
+    <entry name="snowDepth" type="Double"><default>0</default></entry>
+    <entry name="snowTime" type="Int"><default>0</default></entry>
     <!-- The sun, the moon and the stars, only for the weather mode -->
     <entry name="sky" type="Bool"><default>true</default></entry>
     <!-- People who slip on the ice -->

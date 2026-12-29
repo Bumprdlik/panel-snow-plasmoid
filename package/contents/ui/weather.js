@@ -144,6 +144,12 @@ function fromMode(mode) {
     }
 }
 
+// °C from a number of KUnitConversion's units; NaN when it is not known
+function celsius(value, unit) {
+    const number = parseFloat(value);
+    return unit === 6001 ? number : unit === 6002 ? (number - 32) / 1.8 : unit === 6000 ? number - 273.15 : NaN;
+}
+
 // Sideways wind in km/h, positive to the right. A map has east on the right, so a west wind blows
 // to the right; one straight from the north or south is drawn to the right too.
 // The unit is a number from KUnitConversion, the direction a compass point ("WSW") or degrees.

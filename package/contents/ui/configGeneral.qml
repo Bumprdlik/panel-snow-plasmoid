@@ -13,6 +13,7 @@ KCM.SimpleKCM {
     property alias cfg_lightning: lightning.checked
     property alias cfg_clouds: clouds.checked
     property alias cfg_sky: sky.checked
+    property alias cfg_pile: pile.checked
     property alias cfg_people: people.checked
     property alias cfg_amount: amount.value
     property alias cfg_flakeSize: flakeSize.value
@@ -129,6 +130,11 @@ KCM.SimpleKCM {
             id: clouds
             visible: cfg_mode === 2
             text: i18nc("@option:check", "Show clouds too")
+        }
+        QtControls.CheckBox {
+            id: pile
+            visible: cfg_mode === 2 || cfg_mode === 0
+            text: i18nc("@option:check", "Snow lies on the ground")
         }
         QtControls.CheckBox {
             id: sky

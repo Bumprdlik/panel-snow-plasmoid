@@ -19,6 +19,8 @@ ShaderEffect {
     // Pixels to the side for each pixel down; snow is light, so the wind carries it further
     property real slant: kind === "snow" ? Math.max(-0.9, Math.min(0.9, wind / 40))
         : Math.max(-0.7, Math.min(0.7, wind / 80))
+    // Whether the rain splashes at the bottom, 0 to 1
+    property real splash: 1
     property real time: 0
     property vector2d size: Qt.vector2d(width, height)
     property color flakeColor: kind === "rain" ? "#c8dcff" : "white"
