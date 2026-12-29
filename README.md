@@ -97,6 +97,10 @@ Until then Plasma keeps running the old version.
 The effects are in `shaders/`. After editing them run `./build-shaders.sh`, which needs
 `qsb` from Qt Shader Tools (`qt6-shadertools` on Arch).
 
+## Support
+
+If you like it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/bumprdlik). The widget stays free either way.
+
 ## License
 
 GPL-2.0-or-later, see [LICENSE](LICENSE).
