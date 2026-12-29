@@ -21,6 +21,11 @@ msgctxt "@title"
 msgid "General"
 msgstr ""
 
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Layers"
+msgstr ""
+
 #: package/contents/ui/WeatherStatus.qml
 msgctxt "@info weather"
 msgid "thunderstorm with hail"
@@ -277,11 +282,6 @@ msgid "People slip on the ice"
 msgstr ""
 
 #: package/contents/ui/configGeneral.qml
-msgctxt "@option:check"
-msgid "In front of the icons"
-msgstr ""
-
-#: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"
 msgid "On battery:"
 msgstr ""
@@ -309,6 +309,61 @@ msgstr ""
 #: package/contents/ui/configGeneral.qml
 msgctxt "@info"
 msgid "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there."
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow on the ground"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Rain"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Hail"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Lightning"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Fog"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Clouds"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "The sun, the moon and the stars"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Ice and people"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@title:group"
+msgid "Draw over the icons:"
+msgstr ""
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@info"
+msgid "Everything else is drawn behind them."
 msgstr ""
 
 #: package/contents/ui/main.qml

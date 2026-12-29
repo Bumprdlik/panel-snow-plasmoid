@@ -19,7 +19,6 @@ KCM.SimpleKCM {
     property alias cfg_amount: amount.value
     property alias cfg_flakeSize: flakeSize.value
     property alias cfg_speed: speed.value
-    property alias cfg_inFront: inFront.checked
     property alias cfg_hideIcon: hideIcon.checked
 
     WeatherStatus {
@@ -146,12 +145,6 @@ KCM.SimpleKCM {
             id: people
             visible: cfg_mode === 2 || cfg_mode === 7
             text: i18nc("@option:check", "People slip on the ice")
-        }
-        QtControls.CheckBox {
-            id: inFront
-            // Clouds and the sky are always behind, ice always in front
-            enabled: cfg_mode < 6
-            text: i18nc("@option:check", "In front of the icons")
         }
         Loader {
             id: battery

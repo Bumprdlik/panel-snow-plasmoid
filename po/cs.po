@@ -15,6 +15,11 @@ msgctxt "@title"
 msgid "General"
 msgstr "Obecné"
 
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Layers"
+msgstr "Vrstvy"
+
 #: package/contents/ui/WeatherStatus.qml
 msgctxt "@info weather"
 msgid "thunderstorm with hail"
@@ -271,11 +276,6 @@ msgid "People slip on the ice"
 msgstr "Lidé kloužou na ledu"
 
 #: package/contents/ui/configGeneral.qml
-msgctxt "@option:check"
-msgid "In front of the icons"
-msgstr "Kreslit přes ikony"
-
-#: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"
 msgid "On battery:"
 msgstr "Na baterii:"
@@ -304,6 +304,61 @@ msgstr "Skrýt ikonu tohoto widgetu"
 msgctxt "@info"
 msgid "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there."
 msgstr "K tomuto nastavení se vrátíte tak, že na panel kliknete pravým tlačítkem a spustíte režim úprav; ikona se tam objeví."
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow"
+msgstr "Sníh"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow on the ground"
+msgstr "Sníh na zemi"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Rain"
+msgstr "Déšť"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Hail"
+msgstr "Kroupy"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Lightning"
+msgstr "Blesky"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Fog"
+msgstr "Mlha"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Clouds"
+msgstr "Mraky"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "The sun, the moon and the stars"
+msgstr "Slunce, měsíc a hvězdy"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Ice and people"
+msgstr "Led a lidé"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@title:group"
+msgid "Draw over the icons:"
+msgstr "Kreslit přes ikony:"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@info"
+msgid "Everything else is drawn behind them."
+msgstr "Ostatní se kreslí za ikonami."
 
 #: package/contents/ui/main.qml
 msgid "Off, click to turn on"

@@ -15,6 +15,11 @@ msgctxt "@title"
 msgid "General"
 msgstr "General"
 
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Layers"
+msgstr "Capas"
+
 #: package/contents/ui/WeatherStatus.qml
 msgctxt "@info weather"
 msgid "thunderstorm with hail"
@@ -271,11 +276,6 @@ msgid "People slip on the ice"
 msgstr "La gente resbala en el hielo"
 
 #: package/contents/ui/configGeneral.qml
-msgctxt "@option:check"
-msgid "In front of the icons"
-msgstr "Dibujar sobre los iconos"
-
-#: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"
 msgid "On battery:"
 msgstr "Con batería:"
@@ -304,6 +304,61 @@ msgstr "Ocultar el icono de este elemento gráfico"
 msgctxt "@info"
 msgid "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there."
 msgstr "Para volver a estas preferencias, pulse el panel con el botón derecho y entre en el modo de edición; el icono aparece allí."
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow"
+msgstr "Nieve"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow on the ground"
+msgstr "Nieve en el suelo"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Rain"
+msgstr "Lluvia"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Hail"
+msgstr "Granizo"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Lightning"
+msgstr "Relámpagos"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Fog"
+msgstr "Niebla"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Clouds"
+msgstr "Nubes"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "The sun, the moon and the stars"
+msgstr "El sol, la luna y las estrellas"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Ice and people"
+msgstr "Hielo y gente"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@title:group"
+msgid "Draw over the icons:"
+msgstr "Dibujar sobre los iconos:"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@info"
+msgid "Everything else is drawn behind them."
+msgstr "Lo demás se dibuja detrás de los iconos."
 
 #: package/contents/ui/main.qml
 msgid "Off, click to turn on"

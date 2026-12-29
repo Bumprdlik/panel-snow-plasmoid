@@ -50,7 +50,7 @@ Click the widget's icon to turn it on or off. In its settings you can choose:
 - lightning flashes on or off
 - people on the ice on or off; the amount says how often they come
 - clouds on or off, when you follow the weather
-- behind the icons or in front of them (clouds are always behind, ice always in front)
+- behind the icons or over them, for each effect separately (the *Layers* page)
 - hide the widget's own icon, so that it takes no room in the panel; it shows up again
   in the panel's edit mode
 

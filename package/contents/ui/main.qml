@@ -316,11 +316,24 @@ PlasmoidItem {
         onTriggered: if (root.findPanel() || ++tries > 20) stop()
     }
 
+    // Up to version 1.4 there was one setting for everything but the clouds and the ice
+    Component.onCompleted: {
+        if (Plasmoid.configuration.inFront) {
+            Plasmoid.configuration.overIcons = "fog,ground,hail,ice,lightning,rain,snow";
+            Plasmoid.configuration.inFront = false;
+        }
+    }
+    readonly property var overIcons: Plasmoid.configuration.overIcons.split(",")
+    // Over the icons or behind them
+    function zOf(name) {
+        return overIcons.includes(name) ? 1000 : -1;
+    }
+
     component PanelFalling: Falling {
         property real strength: 1
         parent: root.panelItem ?? root
         anchors.fill: parent
-        z: Plasmoid.configuration.inFront ? 1000 : -1
+        z: root.zOf(kind)
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && strength > 0 && !root.still
         paused: tasks.fullScreen
         slow: root.slow
@@ -334,8 +347,7 @@ PlasmoidItem {
     Sky {
         parent: root.panelItem ?? root
         anchors.fill: parent
-        // Always behind the icons
-        z: -1
+        z: root.zOf("sky")
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && clear > 0
         paused: tasks.fullScreen
         slow: root.slow
@@ -354,8 +366,6 @@ PlasmoidItem {
         amount: strength * (0.75 + 0.25 * Plasmoid.configuration.amount / 100)
         // An overcast sky is grey
         flakeColor: strength < 0.5 ? "white" : "#c4c9d4"
-        // Always behind the icons, they would cover too much
-        z: -1
     }
     PanelFalling {
         strength: root.strength.snow
@@ -381,7 +391,7 @@ PlasmoidItem {
         parent: root.panelItem ?? root
         panel: root.panelItem
         anchors { left: parent?.left; right: parent?.right; bottom: parent?.bottom }
-        z: Plasmoid.configuration.inFront ? 1000 : -1
+        z: root.zOf("ground")
         visible: root.piling && level > 0.3
         depth: root.depth
         scaling: Plasmoid.configuration.flakeSize / 100
@@ -390,7 +400,7 @@ PlasmoidItem {
     Lightning {
         parent: root.panelItem ?? root
         anchors.fill: parent
-        z: Plasmoid.configuration.inFront ? 1000 : -1
+        z: root.zOf("lightning")
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && Plasmoid.configuration.lightning
             && root.strength.lightning && !root.still
         paused: tasks.fullScreen
@@ -400,8 +410,7 @@ PlasmoidItem {
         anchors.fill: parent
         // It freezes on top of the snow
         anchors.bottomMargin: ground.visible ? Math.round(ground.target * 0.9) : 0
-        // Always in front, somebody behind the icons could not be seen
-        z: 1001
+        z: root.zOf("ice")
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && root.strength.ice > 0
         paused: tasks.fullScreen
         slow: root.slow
