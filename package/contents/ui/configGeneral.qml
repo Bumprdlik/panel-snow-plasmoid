@@ -13,6 +13,7 @@ KCM.SimpleKCM {
     property alias cfg_lightning: lightning.checked
     property alias cfg_clouds: clouds.checked
     property alias cfg_sky: sky.checked
+    property alias cfg_onBattery: onBattery.currentIndex
     property alias cfg_pile: pile.checked
     property alias cfg_people: people.checked
     property alias cfg_amount: amount.value
@@ -151,6 +152,22 @@ KCM.SimpleKCM {
             // Clouds and the sky are always behind, ice always in front
             enabled: cfg_mode < 6
             text: i18nc("@option:check", "In front of the icons")
+        }
+        Loader {
+            id: battery
+            visible: false
+            source: "Battery.qml"
+        }
+        QtControls.ComboBox {
+            id: onBattery
+            // Only a laptop has something to choose from
+            visible: battery.item?.present ?? false
+            Kirigami.FormData.label: i18nc("@label:listbox", "On battery:")
+            model: [
+                i18nc("@item:inlistbox", "Save power, less smooth"),
+                i18nc("@item:inlistbox", "Show only what does not move"),
+                i18nc("@item:inlistbox", "As usual")
+            ]
         }
         QtControls.CheckBox {
             id: hideIcon

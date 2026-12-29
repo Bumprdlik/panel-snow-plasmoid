@@ -10,6 +10,8 @@ ShaderEffect {
     // "snow", "rain", "hail", "fog" or "clouds"
     property string kind: "snow"
     property bool paused: false
+    // Half as many frames, on battery
+    property bool slow: false
 
     property real amount: 0.4
     property real flakeScale: 1
@@ -35,14 +37,14 @@ ShaderEffect {
         : kind === "clouds" ? 1 + Math.min(2, Math.abs(wind) / 30) : 1)
     Timer {
         property double last: 0
-        interval: falling.kind === "clouds" ? 100 : 33
+        interval: (falling.kind === "clouds" ? 100 : 33) * (falling.slow ? 2 : 1)
         repeat: true
         running: falling.visible && !falling.paused
         onRunningChanged: last = 0
         onTriggered: {
             const now = Date.now();
             if (last > 0) {
-                falling.time = (falling.time + Math.min(200, now - last) / 1000 * falling.pace) % 2048;
+                falling.time = (falling.time + Math.min(400, now - last) / 1000 * falling.pace) % 2048;
             }
             last = now;
         }

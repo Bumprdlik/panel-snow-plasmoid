@@ -298,6 +298,15 @@ PlasmoidItem {
         Component.onCompleted: update()
     }
 
+    Loader {
+        id: battery
+        source: "Battery.qml"
+    }
+    readonly property bool onBattery: battery.item?.discharging ?? false
+    readonly property bool slow: onBattery && Plasmoid.configuration.onBattery === 0
+    // Only what does not move: the snow on the ground, the ice and the sky
+    readonly property bool still: onBattery && Plasmoid.configuration.onBattery === 1
+
     Timer {
         property int tries: 0
         interval: 500
@@ -312,8 +321,9 @@ PlasmoidItem {
         parent: root.panelItem ?? root
         anchors.fill: parent
         z: Plasmoid.configuration.inFront ? 1000 : -1
-        visible: root.panelItem !== null && Plasmoid.configuration.snowing && strength > 0
+        visible: root.panelItem !== null && Plasmoid.configuration.snowing && strength > 0 && !root.still
         paused: tasks.fullScreen
+        slow: root.slow
         amount: Math.min(1, Plasmoid.configuration.amount / 100 * strength)
         flakeScale: Plasmoid.configuration.flakeSize / 100
         speed: Plasmoid.configuration.speed / 100
@@ -328,6 +338,8 @@ PlasmoidItem {
         z: -1
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && clear > 0
         paused: tasks.fullScreen
+        slow: root.slow
+        still: root.still
         room: root.freeRoom
         clear: root.byWeather && !Plasmoid.configuration.sky ? 0 : root.strength.clear
         night: root.byWeather ? Weather.isNight(root.conditions) : Plasmoid.configuration.mode === 8
@@ -380,7 +392,7 @@ PlasmoidItem {
         anchors.fill: parent
         z: Plasmoid.configuration.inFront ? 1000 : -1
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && Plasmoid.configuration.lightning
-            && root.strength.lightning
+            && root.strength.lightning && !root.still
         paused: tasks.fullScreen
     }
     Ice {
@@ -392,7 +404,8 @@ PlasmoidItem {
         z: 1001
         visible: root.panelItem !== null && Plasmoid.configuration.snowing && root.strength.ice > 0
         paused: tasks.fullScreen
-        people: Plasmoid.configuration.people
+        slow: root.slow
+        people: Plasmoid.configuration.people && !root.still
         // Who chooses ice by hand wants to see them
         busy: !root.byWeather
         amount: Plasmoid.configuration.amount / 100

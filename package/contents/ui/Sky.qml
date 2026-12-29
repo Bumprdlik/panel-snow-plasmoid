@@ -17,6 +17,10 @@ Item {
     // The free part of the panel where the sun and the moon are not hidden behind the icons
     property rect room: Qt.rect(0, 0, width, height)
     property bool paused: false
+    // Half as many frames, on battery
+    property bool slow: false
+    // No twinkling and no moving rays, only the slow way of the sun and the moon
+    property bool still: false
     property real amount: 0.4
     property real scaling: 1
     property real speed: 1
@@ -63,14 +67,14 @@ Item {
     // Everything here is slow, so ten frames per second are enough. The shaders repeat after 2048 seconds.
     Timer {
         property double last: 0
-        interval: 100
+        interval: sky.slow ? 200 : 100
         repeat: true
-        running: sky.visible && !sky.paused && (stars.visible || sun.visible)
+        running: sky.visible && !sky.paused && !sky.still && (stars.visible || sun.visible)
         onRunningChanged: last = 0
         onTriggered: {
             const now = Date.now();
             if (last > 0) {
-                sky.time = (sky.time + Math.min(200, now - last) / 1000 * sky.speed) % 2048;
+                sky.time = (sky.time + Math.min(400, now - last) / 1000 * sky.speed) % 2048;
             }
             last = now;
         }

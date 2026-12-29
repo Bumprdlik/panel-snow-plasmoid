@@ -10,6 +10,8 @@ Item {
     id: ice
 
     property bool paused: false
+    // Half as many frames, on battery
+    property bool slow: false
     property bool people: true
     // How often somebody comes; 0.4 is normal
     property real amount: 0.4
@@ -67,7 +69,7 @@ Item {
         // 25 frames per second, only while somebody is there
         Timer {
             property double last: 0
-            interval: 40
+            interval: ice.slow ? 80 : 40
             repeat: true
             running: ice.visible && !ice.paused && stage.scene !== null
             onRunningChanged: last = 0
