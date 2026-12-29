@@ -138,7 +138,7 @@ msgstr "%1 teď: %2, vítr %3 km/h"
 #: package/contents/ui/configGeneral.qml
 msgctxt "@option:check"
 msgid "Let it fall"
-msgstr "Ať to padá"
+msgstr "Zapnuto"
 
 #: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"
@@ -273,7 +273,7 @@ msgstr "Lidé kloužou na ledu"
 #: package/contents/ui/configGeneral.qml
 msgctxt "@option:check"
 msgid "In front of the icons"
-msgstr "Před ikonami"
+msgstr "Kreslit přes ikony"
 
 #: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"

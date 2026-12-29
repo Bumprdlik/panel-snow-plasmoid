@@ -273,7 +273,7 @@ msgstr "Leute rutschen auf dem Eis aus"
 #: package/contents/ui/configGeneral.qml
 msgctxt "@option:check"
 msgid "In front of the icons"
-msgstr "Vor den Symbolen"
+msgstr "Über die Symbole zeichnen"
 
 #: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"

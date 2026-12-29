@@ -273,7 +273,7 @@ msgstr "Homoj glitas sur la glacio"
 #: package/contents/ui/configGeneral.qml
 msgctxt "@option:check"
 msgid "In front of the icons"
-msgstr "Antaŭ la piktogramoj"
+msgstr "Desegni super la piktogramoj"
 
 #: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"

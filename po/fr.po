@@ -273,7 +273,7 @@ msgstr "Des gens glissent sur la glace"
 #: package/contents/ui/configGeneral.qml
 msgctxt "@option:check"
 msgid "In front of the icons"
-msgstr "Devant les icônes"
+msgstr "Dessiner par-dessus les icônes"
 
 #: package/contents/ui/configGeneral.qml
 msgctxt "@label:listbox"
