@@ -1,0 +1,369 @@
+# Japanese translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.panelsnow\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-30 01:32+0100\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "General"
+msgstr "全般"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Layers"
+msgstr "レイヤー"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm with hail"
+msgstr "ひょうを伴う雷雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "hail"
+msgstr "ひょう"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow and rain"
+msgstr "みぞれ"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light snow"
+msgstr "小雪"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy snow"
+msgstr "大雪"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow"
+msgstr "雪"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "freezing rain"
+msgstr "着氷性の雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm"
+msgstr "雷雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light rain"
+msgstr "小雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy rain"
+msgstr "大雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "rain"
+msgstr "雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "fog"
+msgstr "霧"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "a few clouds"
+msgstr "おおむね晴れ"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clouds"
+msgstr "晴れ時々曇り"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "overcast"
+msgstr "曇り"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear night"
+msgstr "晴れた夜"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear sky"
+msgstr "快晴"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "No weather widget found in this panel or its system tray, so nothing falls. Add Weather Report or Advanced Weather Widget there and set its location, or choose an effect yourself."
+msgstr "このパネルとシステムトレイに天気ウィジェットが見つからないため、何も表示されません。Weather Report (天気予報) か Advanced Weather Widget を追加して地域を設定するか、効果を自分で選んでください。"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 has no data, so nothing falls. Check its location."
+msgstr "%1 にデータがないため、何も表示されません。地域の設定を確認してください。"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: nothing that can be shown here"
+msgstr "%1 の現在の天気: ここに表示できるものはありません"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but the sun and the stars are turned off"
+msgstr "%1 の現在の天気: %2 (太陽と星はオフになっています)"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but clouds are turned off"
+msgstr "%1 の現在の天気: %2 (雲はオフになっています)"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2"
+msgstr "%1 の現在の天気: %2"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, wind %3 km/h"
+msgstr "%1 の現在の天気: %2、風速 %3 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Let it fall"
+msgstr "効果を有効にする"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "What falls:"
+msgstr "効果:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "By the weather"
+msgstr "天気に合わせる"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Snow"
+msgstr "雪"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Rain"
+msgstr "雨"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Hail"
+msgstr "ひょう"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Thunderstorm"
+msgstr "雷雨"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Fog"
+msgstr "霧"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clouds"
+msgstr "雲"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Ice"
+msgstr "氷"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clear night"
+msgstr "晴れた夜"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Sunshine"
+msgstr "日差し"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "Weather from:"
+msgstr "天気の取得元:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Any weather widget"
+msgstr "任意の天気ウィジェット"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Amount:"
+msgstr "量:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label percentage"
+msgid "%1 %"
+msgstr "%1%"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Size:"
+msgstr "大きさ:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Speed:"
+msgstr "速さ:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Wind:"
+msgstr "風:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label no wind"
+msgid "calm"
+msgstr "無風"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the left"
+msgid "← %1 km/h"
+msgstr "← %1 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the right"
+msgid "%1 km/h →"
+msgstr "%1 km/h →"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Lightning flashes in a thunderstorm"
+msgstr "雷雨のときに稲妻を光らせる"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show clouds too"
+msgstr "雲も表示する"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Snow lies on the ground"
+msgstr "雪が地面に積もる"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show the sun, the moon and the stars when it is clear"
+msgstr "晴れているときに太陽、月、星を表示する"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "People slip on the ice"
+msgstr "人が氷の上で滑って転ぶ"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "On battery:"
+msgstr "バッテリ使用時:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Save power, less smooth"
+msgstr "省電力 (滑らかさは低下)"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Show only what does not move"
+msgstr "動かないものだけを表示"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "As usual"
+msgstr "通常どおり"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Hide the icon of this widget"
+msgstr "このウィジェットのアイコンを隠す"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@info"
+msgid "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there."
+msgstr "この設定に戻るには、パネルを右クリックして編集モードに入ってください。そこにアイコンが表示されます。"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow"
+msgstr "雪"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow on the ground"
+msgstr "積もった雪"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Rain"
+msgstr "雨"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Hail"
+msgstr "ひょう"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Lightning"
+msgstr "稲妻"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Fog"
+msgstr "霧"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Clouds"
+msgstr "雲"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "The sun, the moon and the stars"
+msgstr "太陽、月、星"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Ice and people"
+msgstr "氷と人"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@title:group"
+msgid "Draw over the icons:"
+msgstr "アイコンの手前に描画:"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@info"
+msgid "Everything else is drawn behind them."
+msgstr "それ以外はアイコンの後ろに描画されます。"
+
+#: package/contents/ui/main.qml
+msgid "Off, click to turn on"
+msgstr "オフ (クリックでオン)"
+
+#: package/contents/ui/main.qml
+msgid "Click to turn off"
+msgstr "クリックでオフ"

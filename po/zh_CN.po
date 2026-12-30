@@ -1,0 +1,369 @@
+# Simplified Chinese translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.panelsnow\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-30 01:32+0100\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "General"
+msgstr "常规"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Layers"
+msgstr "图层"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm with hail"
+msgstr "雷暴伴有冰雹"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "hail"
+msgstr "冰雹"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow and rain"
+msgstr "雨夹雪"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light snow"
+msgstr "小雪"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy snow"
+msgstr "大雪"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "snow"
+msgstr "雪"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "freezing rain"
+msgstr "冻雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "thunderstorm"
+msgstr "雷暴"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "light rain"
+msgstr "小雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "heavy rain"
+msgstr "大雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "rain"
+msgstr "雨"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "fog"
+msgstr "雾"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "a few clouds"
+msgstr "少云"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clouds"
+msgstr "多云"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "overcast"
+msgstr "阴"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear night"
+msgstr "夜间晴朗"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info weather"
+msgid "clear sky"
+msgstr "晴朗"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "No weather widget found in this panel or its system tray, so nothing falls. Add Weather Report or Advanced Weather Widget there and set its location, or choose an effect yourself."
+msgstr "在此面板及其系统托盘中没有找到天气小部件，因此不显示任何效果。请在其中添加 Weather Report（天气预报）或 Advanced Weather Widget 并设置位置，或者自行选择一种效果。"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 has no data, so nothing falls. Check its location."
+msgstr "%1 没有数据，因此不显示任何效果。请检查其位置设置。"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: nothing that can be shown here"
+msgstr "%1 当前天气：没有可在此显示的效果"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but the sun and the stars are turned off"
+msgstr "%1 当前天气：%2，但太阳和星星已关闭"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, but clouds are turned off"
+msgstr "%1 当前天气：%2，但云已关闭"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2"
+msgstr "%1 当前天气：%2"
+
+#: package/contents/ui/WeatherStatus.qml
+msgctxt "@info"
+msgid "%1 now: %2, wind %3 km/h"
+msgstr "%1 当前天气：%2，风速 %3 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Let it fall"
+msgstr "启用效果"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "What falls:"
+msgstr "效果："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "By the weather"
+msgstr "根据天气"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Snow"
+msgstr "雪"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Rain"
+msgstr "雨"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Hail"
+msgstr "冰雹"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Thunderstorm"
+msgstr "雷暴"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Fog"
+msgstr "雾"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clouds"
+msgstr "云"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Ice"
+msgstr "冰"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Clear night"
+msgstr "晴朗的夜晚"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Sunshine"
+msgstr "阳光"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "Weather from:"
+msgstr "天气来源："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Any weather widget"
+msgstr "任意天气小部件"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Amount:"
+msgstr "数量："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label percentage"
+msgid "%1 %"
+msgstr "%1%"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Size:"
+msgstr "大小："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Speed:"
+msgstr "速度："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:slider"
+msgid "Wind:"
+msgstr "风："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label no wind"
+msgid "calm"
+msgstr "无风"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the left"
+msgid "← %1 km/h"
+msgstr "← %1 km/h"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label wind to the right"
+msgid "%1 km/h →"
+msgstr "%1 km/h →"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Lightning flashes in a thunderstorm"
+msgstr "雷暴时显示闪电"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show clouds too"
+msgstr "同时显示云"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Snow lies on the ground"
+msgstr "地面积雪"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Show the sun, the moon and the stars when it is clear"
+msgstr "天气晴朗时显示太阳、月亮和星星"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "People slip on the ice"
+msgstr "有人在冰上滑倒"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox"
+msgid "On battery:"
+msgstr "使用电池时："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Save power, less smooth"
+msgstr "省电，流畅度降低"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Show only what does not move"
+msgstr "只显示静止的内容"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "As usual"
+msgstr "与平时相同"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Hide the icon of this widget"
+msgstr "隐藏此小部件的图标"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@info"
+msgid "To get back to these settings, right-click the panel and enter the edit mode; the icon shows up there."
+msgstr "要返回这些设置，请右键点击面板并进入编辑模式，图标会在那里显示。"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow"
+msgstr "雪"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Snow on the ground"
+msgstr "地面积雪"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Rain"
+msgstr "雨"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Hail"
+msgstr "冰雹"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Lightning"
+msgstr "闪电"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Fog"
+msgstr "雾"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Clouds"
+msgstr "云"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "The sun, the moon and the stars"
+msgstr "太阳、月亮和星星"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@option:check"
+msgid "Ice and people"
+msgstr "冰和行人"
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@title:group"
+msgid "Draw over the icons:"
+msgstr "绘制在图标前面："
+
+#: package/contents/ui/configLayers.qml
+msgctxt "@info"
+msgid "Everything else is drawn behind them."
+msgstr "其他内容绘制在图标后面。"
+
+#: package/contents/ui/main.qml
+msgid "Off, click to turn on"
+msgstr "已关闭，点击开启"
+
+#: package/contents/ui/main.qml
+msgid "Click to turn off"
+msgstr "点击关闭"
